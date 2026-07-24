@@ -1,0 +1,4107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>T022 · AI 交易完整 17 页全动效 O30</title>
+  <link rel="icon" href="./assets_html_o7/pandaai-trading-black.svg" type="image/svg+xml" />
+  <style>
+    @font-face {
+      font-family: "Alibaba";
+      src: url("./assets_html_o7/alibaba-regular.ttf") format("truetype");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Alibaba";
+      src: url("./assets_html_o7/alibaba-semibold.ttf") format("truetype");
+      font-weight: 600;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Alibaba";
+      src: url("./assets_html_o7/alibaba-heavy.ttf") format("truetype");
+      font-weight: 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Barlow";
+      src: url("./assets_html_o7/barlow-bold.ttf") format("truetype");
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --ink: #070809;
+      --ink-2: #111315;
+      --paper: #f3f2ed;
+      --paper-2: #e7e6e0;
+      --line: rgba(7, 8, 9, .16);
+      --soft: rgba(7, 8, 9, .50);
+      --ghost: rgba(7, 8, 9, .085);
+      --light: #f5f4ef;
+      --light-soft: rgba(245, 244, 239, .66);
+      --light-line: rgba(245, 244, 239, .20);
+    }
+
+    * { box-sizing: border-box; }
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+    body {
+      background: #000;
+      color: var(--ink);
+      font-family: "Alibaba", "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+      user-select: none;
+    }
+    h1, h2, h3, p { margin: 0; }
+    button { font: inherit; }
+
+    .viewport {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background: #000;
+    }
+    .deck {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      transform-origin: top left;
+      background: var(--paper);
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .slide.active { display: block; }
+
+    .brand {
+      position: absolute;
+      left: 92px;
+      top: 52px;
+      z-index: 20;
+      width: 160px;
+      height: auto;
+    }
+    .brand.white {
+      filter: invert(1);
+    }
+    .page-id {
+      position: absolute;
+      right: 88px;
+      top: 57px;
+      z-index: 20;
+      color: rgba(7, 8, 9, .42);
+      font: 700 18px/1 "Barlow", "Alibaba", sans-serif;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .page-id.light { color: rgba(245, 244, 239, .44); }
+    .page-id::before {
+      content: "";
+      display: inline-block;
+      width: 70px;
+      height: 1px;
+      margin: 0 18px 5px 0;
+      background: currentColor;
+    }
+    .main-title {
+      font-size: 72px;
+      line-height: 1.15;
+      letter-spacing: -.048em;
+      font-weight: 600;
+    }
+
+    /* E2-01 — 官网 Hero 作为演讲入口 */
+    .s01 {
+      background: #000;
+      color: var(--light);
+    }
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.46);
+      transform-origin: right center;
+    }
+    .s01::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, .99) 0%, rgba(0, 0, 0, .96) 31%, rgba(0, 0, 0, .72) 46%, rgba(0, 0, 0, .22) 60%, rgba(0, 0, 0, .02) 76%),
+        linear-gradient(180deg, rgba(0, 0, 0, .02), transparent 58%, rgba(0, 0, 0, .28));
+      pointer-events: none;
+    }
+    .s01 .brand,
+    .s01 .page-id,
+    .cover-copy,
+    .cover-identity { z-index: 3; }
+    .cover-copy {
+      position: absolute;
+      left: 250px;
+      top: 196px;
+      width: 930px;
+    }
+    .cover-copy h1 {
+      font-size: inherit;
+      line-height: 1;
+      letter-spacing: 0;
+      font-weight: 600;
+    }
+    .cover-kicker {
+      display: block;
+      color: rgba(245, 244, 239, .78);
+      font-size: 70px;
+      line-height: 1.12;
+      letter-spacing: -.042em;
+    }
+    .cover-main {
+      position: relative;
+      display: flex;
+      align-items: baseline;
+      gap: 24px;
+      width: max-content;
+      margin-top: 30px;
+      padding-bottom: 24px;
+      font-size: 112px;
+      line-height: 1;
+      letter-spacing: -.058em;
+      white-space: nowrap;
+    }
+    .cover-main::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      right: -102px;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(245, 244, 239, .84), rgba(245, 244, 239, .12));
+    }
+    .cover-main .connector {
+      color: rgba(245, 244, 239, .58);
+      font-size: 48px;
+      letter-spacing: -.02em;
+    }
+    .cover-copy .level {
+      font-family: "Barlow", "Alibaba", sans-serif;
+      font-weight: 700;
+      font-size: 148px;
+      letter-spacing: -.065em;
+    }
+    .cover-copy .thought {
+      display: block;
+      margin-top: 30px;
+      color: rgba(245, 244, 239, .82);
+      font-size: 62px;
+      line-height: 1.15;
+      letter-spacing: -.035em;
+    }
+    .cover-identity {
+      position: absolute;
+      left: 254px;
+      bottom: 88px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: rgba(245, 244, 239, .70);
+      font-size: 28px;
+    }
+    .cover-identity i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(245, 244, 239, .48);
+    }
+
+    /* E2-02 — 黑色外场承接封面，暖白系统面进入内容 */
+    .s02 {
+      background: var(--ink);
+      color: var(--light);
+    }
+    .s02-title {
+      position: absolute;
+      left: 96px;
+      top: 130px;
+      width: 1500px;
+    }
+    .s02-title .main-title {
+      font-size: 70px;
+      line-height: 1.13;
+    }
+    .system-surface {
+      position: absolute;
+      left: 70px;
+      right: 70px;
+      top: 356px;
+      bottom: 48px;
+      overflow: hidden;
+      border-radius: 50px;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 26px 74px rgba(0, 0, 0, .22);
+      transform-origin: center center;
+    }
+    .system-material {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 82% 14%, rgba(255,255,255,.68), transparent 27%),
+        linear-gradient(135deg, rgba(255,255,255,.34), transparent 48%),
+        var(--paper);
+    }
+    .system-surface::after {
+      content: "SYSTEM";
+      position: absolute;
+      right: 26px;
+      bottom: -40px;
+      color: rgba(7, 8, 9, .035);
+      font: 700 214px/.8 "Barlow", sans-serif;
+      letter-spacing: -.07em;
+      pointer-events: none;
+    }
+    .system-content {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+    }
+    .system-flow {
+      position: absolute;
+      left: 82px;
+      right: 82px;
+      top: 112px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      align-items: start;
+      padding-top: 42px;
+      border-top: 1px solid rgba(7, 8, 9, .22);
+    }
+    .system-step {
+      position: relative;
+      padding: 0 16px;
+      font-size: 32px;
+      line-height: 1.25;
+      font-weight: 600;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .system-step::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -49px;
+      width: 14px;
+      height: 14px;
+      transform: translateX(-50%);
+      border: 2px solid var(--paper);
+      border-radius: 50%;
+      background: var(--ink);
+      box-shadow: 0 0 0 1px var(--ink);
+    }
+    .system-step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -16px;
+      top: -4px;
+      color: rgba(7, 8, 9, .34);
+      font-size: 32px;
+      font-weight: 400;
+    }
+    .system-conclusion {
+      position: absolute;
+      left: 86px;
+      right: 86px;
+      bottom: 72px;
+      padding-top: 34px;
+      border-top: 1px solid rgba(7, 8, 9, .16);
+      font-size: 37px;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+    .state-front {
+      position: absolute;
+      left: -520px;
+      top: 18px;
+      bottom: 18px;
+      z-index: 2;
+      width: 520px;
+      opacity: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(7, 8, 9, .025) 20%,
+          rgba(7, 8, 9, .12) 50%,
+          rgba(255, 255, 255, .46) 62%,
+          rgba(7, 8, 9, .035) 78%,
+          transparent 100%
+        );
+      filter: blur(6px);
+      transform: skewX(-7deg);
+      mix-blend-mode: multiply;
+    }
+    .return-origin {
+      position: absolute;
+      z-index: 6;
+      width: 24px;
+      height: 24px;
+      opacity: 0;
+      border: 1px solid rgba(7, 8, 9, .42);
+      border-radius: 50%;
+      box-shadow: 0 0 0 10px rgba(7, 8, 9, .055);
+      pointer-events: none;
+    }
+    .return-end {
+      left: 1551px;
+      top: 136px;
+    }
+    .return-research {
+      left: 474px;
+      top: 142px;
+    }
+
+    /* E2-03 — 两个问题作为开放的双焦点 */
+    .s03-title {
+      position: absolute;
+      left: 96px;
+      top: 132px;
+      width: 1600px;
+    }
+    .s03-title .main-title {
+      font-size: 68px;
+      line-height: 1.14;
+    }
+    .question-field {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      top: 346px;
+      bottom: 74px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 96px;
+    }
+    .question-field::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: var(--line);
+    }
+    .question {
+      position: relative;
+      padding: 6px 70px 0 18px;
+    }
+    .question + .question {
+      padding-left: 70px;
+      padding-right: 18px;
+    }
+    .question .num {
+      color: var(--ghost);
+      font: 700 156px/.85 "Barlow", "Alibaba", sans-serif;
+      letter-spacing: -.08em;
+    }
+    .question p {
+      max-width: 650px;
+      margin-top: 52px;
+      font-size: 50px;
+      line-height: 1.34;
+      letter-spacing: -.035em;
+      font-weight: 600;
+    }
+    .question em {
+      position: absolute;
+      left: 20px;
+      bottom: 16px;
+      color: var(--soft);
+      font-size: 22px;
+      line-height: 1;
+      font-style: normal;
+      letter-spacing: .08em;
+    }
+    .question + .question em { left: 72px; }
+
+    /* E2-04 — 五个阶段共享一条位置坐标 */
+    .s04-title {
+      position: absolute;
+      left: 96px;
+      top: 116px;
+      width: 1720px;
+    }
+    .s04-title .main-title {
+      font-size: 64px;
+      line-height: 1.14;
+    }
+    .stage-axis {
+      position: absolute;
+      left: 84px;
+      right: 84px;
+      top: 352px;
+      height: 496px;
+    }
+    .stage-axis::before {
+      content: "";
+      position: absolute;
+      left: 36px;
+      right: 36px;
+      top: 108px;
+      height: 1px;
+      background: var(--line);
+    }
+    .stage-grid {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .stage {
+      position: relative;
+      padding: 0 28px;
+    }
+    .stage + .stage { border-left: 1px solid rgba(7, 8, 9, .08); }
+    .stage::before {
+      content: "";
+      position: absolute;
+      left: 30px;
+      top: 101px;
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--paper);
+      border-radius: 50%;
+      background: var(--ink);
+      box-shadow: 0 0 0 1px var(--ink);
+    }
+    .stage .code {
+      color: var(--ghost);
+      font: 700 92px/.9 "Barlow", "Alibaba", sans-serif;
+      letter-spacing: -.07em;
+    }
+    .stage h3 {
+      margin-top: 86px;
+      font-size: 31px;
+      line-height: 1.2;
+      font-weight: 600;
+    }
+    .stage p {
+      margin-top: 22px;
+      color: var(--soft);
+      font-size: 24px;
+      line-height: 1.5;
+    }
+    .coordinate-strip {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      bottom: 54px;
+      height: 94px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+      overflow: hidden;
+      border-radius: 47px;
+      background: var(--ink);
+      color: var(--light);
+    }
+    .coordinate-strip span {
+      padding: 0 46px;
+      color: rgba(245, 244, 239, .82);
+      font-size: 27px;
+      line-height: 1;
+      text-align: center;
+    }
+    .coordinate-strip span + span { border-left: 1px solid var(--light-line); }
+
+    /* E2-05 — 从全人工到 AI 完成动作 */
+    .s05-title {
+      position: absolute;
+      left: 96px;
+      top: 126px;
+      width: 1660px;
+    }
+    .s05-title .main-title {
+      font-size: 67px;
+      line-height: 1.14;
+    }
+    .action-transfer {
+      position: absolute;
+      left: 96px;
+      right: 72px;
+      top: 360px;
+      bottom: 132px;
+      display: grid;
+      grid-template-columns: .82fr 1.18fr;
+      gap: 104px;
+      align-items: stretch;
+    }
+    .l0-field {
+      position: relative;
+      padding: 8px 20px 0 0;
+    }
+    .action-code {
+      color: var(--ghost);
+      font: 700 126px/.88 "Barlow", "Alibaba", sans-serif;
+      letter-spacing: -.07em;
+    }
+    .l0-actions {
+      margin-top: 56px;
+      color: var(--ink);
+      font-size: 41px;
+      line-height: 1.5;
+      letter-spacing: -.025em;
+    }
+    .l0-actions span { color: var(--soft); }
+    .l0-field p {
+      position: absolute;
+      left: 0;
+      bottom: 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      color: var(--soft);
+      font-size: 29px;
+      line-height: 1.4;
+    }
+    .l1-action {
+      position: relative;
+      overflow: hidden;
+      border-radius: 50px;
+      background: var(--ink);
+      color: var(--light);
+      padding: 54px 64px;
+    }
+    .l1-action::after {
+      content: "ACTION";
+      position: absolute;
+      right: -20px;
+      bottom: -24px;
+      color: rgba(245, 244, 239, .035);
+      font: 700 182px/.8 "Barlow", sans-serif;
+      letter-spacing: -.06em;
+    }
+    .l1-action .action-code {
+      color: rgba(245, 244, 239, .10);
+      font-size: 94px;
+    }
+    .action-flow {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: .78fr 54px 1.22fr;
+      align-items: center;
+      margin-top: 64px;
+    }
+    .action-flow .human {
+      color: rgba(245, 244, 239, .72);
+      font-size: 30px;
+      line-height: 1.45;
+    }
+    .action-flow .arrow {
+      color: rgba(245, 244, 239, .34);
+      font-size: 34px;
+      text-align: center;
+    }
+    .action-flow .ai {
+      font-size: 34px;
+      line-height: 1.48;
+      font-weight: 600;
+    }
+    .action-boundary {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      bottom: 52px;
+      padding-top: 25px;
+      border-top: 1px solid var(--line);
+      color: var(--soft);
+      font-size: 30px;
+      line-height: 1.4;
+      text-align: center;
+    }
+    .action-boundary strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* E2-06 — 离散任务被接成可运行流程 */
+    .s06-title {
+      position: absolute;
+      left: 96px;
+      top: 120px;
+      width: 1660px;
+    }
+    .s06-title .main-title {
+      font-size: 67px;
+      line-height: 1.14;
+    }
+    .skill-pipeline {
+      position: absolute;
+      left: 68px;
+      right: 68px;
+      top: 360px;
+      height: 430px;
+      overflow: hidden;
+      border-radius: 50px;
+      background: var(--ink);
+      color: var(--light);
+    }
+    .skill-pipeline::after {
+      content: "SKILLS";
+      position: absolute;
+      right: -12px;
+      bottom: -30px;
+      color: rgba(245, 244, 239, .035);
+      font: 700 194px/.8 "Barlow", sans-serif;
+      letter-spacing: -.06em;
+    }
+    .pipeline-flow {
+      position: absolute;
+      left: 80px;
+      right: 80px;
+      top: 96px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      padding-top: 35px;
+      border-top: 1px solid var(--light-line);
+    }
+    .pipeline-step {
+      position: relative;
+      padding: 0 18px;
+      font-size: 27px;
+      line-height: 1.3;
+      font-weight: 600;
+      text-align: center;
+    }
+    .pipeline-step::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -43px;
+      width: 12px;
+      height: 12px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: var(--light);
+      box-shadow: 0 0 0 2px var(--ink), 0 0 0 3px var(--light);
+    }
+    .pipeline-step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -12px;
+      top: 0;
+      color: rgba(245, 244, 239, .34);
+      font-size: 26px;
+      font-weight: 400;
+    }
+    .skills-meaning {
+      position: absolute;
+      left: 92px;
+      right: 92px;
+      bottom: 68px;
+      z-index: 2;
+      padding-top: 25px;
+      border-top: 1px solid var(--light-line);
+      color: rgba(245, 244, 239, .68);
+      font-size: 29px;
+      line-height: 1.45;
+    }
+    .skills-meaning strong {
+      color: var(--light);
+      font-weight: 600;
+    }
+    .role-boundary {
+      position: absolute;
+      left: 108px;
+      right: 108px;
+      bottom: 50px;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 100px;
+      color: var(--soft);
+      font-size: 28px;
+      line-height: 1.4;
+    }
+    .role-boundary strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* E2-07 — 执行循环与研究路线的权责边界 */
+    .s07-title {
+      position: absolute;
+      left: 96px;
+      top: 104px;
+      width: 1730px;
+    }
+    .s07-title .main-title {
+      font-size: 58px;
+      line-height: 1.18;
+    }
+    .division-field {
+      position: absolute;
+      left: 70px;
+      right: 70px;
+      top: 340px;
+      bottom: 72px;
+      display: grid;
+      grid-template-columns: .72fr 1.28fr;
+    }
+    .executor-field {
+      position: relative;
+      overflow: hidden;
+      padding: 58px 62px;
+      border-radius: 50px 0 0 50px;
+      background: var(--ink);
+      color: var(--light);
+    }
+    .executor-field::after {
+      content: "AI";
+      position: absolute;
+      right: -10px;
+      bottom: -34px;
+      color: rgba(245, 244, 239, .04);
+      font: 700 250px/.8 "Barlow", sans-serif;
+    }
+    .executor-field h3,
+    .human-field h3 {
+      font-size: 52px;
+      line-height: 1;
+      font-weight: 600;
+    }
+    .executor-loop {
+      position: relative;
+      z-index: 2;
+      margin-top: 86px;
+      padding-top: 34px;
+      border-top: 1px solid var(--light-line);
+      color: rgba(245, 244, 239, .78);
+      font-size: 31px;
+      line-height: 1.6;
+    }
+    .executor-loop strong {
+      display: block;
+      margin-top: 26px;
+      color: var(--light);
+      font-size: 34px;
+      font-weight: 600;
+    }
+    .human-field {
+      position: relative;
+      padding: 58px 70px 48px 92px;
+      border-top: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      border-radius: 0 50px 50px 0;
+    }
+    .human-field h3 { color: var(--ink); }
+    .human-tasks {
+      margin-top: 58px;
+      border-top: 1px solid var(--line);
+    }
+    .human-tasks span {
+      display: block;
+      padding: 22px 4px;
+      border-bottom: 1px solid var(--line);
+      font-size: 32px;
+      line-height: 1.25;
+      font-weight: 600;
+    }
+    .execution-conclusion {
+      position: absolute;
+      left: 92px;
+      right: 70px;
+      bottom: 34px;
+      color: var(--soft);
+      font-size: 29px;
+      line-height: 1.4;
+      text-align: right;
+    }
+    .execution-conclusion strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* E2-08 — 左侧大命题，右侧单一持续研究场 */
+    .s08-statement {
+      position: absolute;
+      left: 96px;
+      top: 156px;
+      width: 650px;
+    }
+    .s08-statement .main-title {
+      font-size: 70px;
+      line-height: 1.17;
+    }
+    .human-boundary {
+      position: absolute;
+      left: 98px;
+      bottom: 116px;
+      width: 610px;
+      padding-top: 34px;
+      border-top: 1px solid var(--line);
+      color: rgba(7, 8, 9, .62);
+      font-size: 30px;
+      line-height: 1.62;
+    }
+    .human-boundary strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .research-field {
+      position: absolute;
+      left: 806px;
+      top: 108px;
+      width: 1018px;
+      height: 864px;
+      overflow: hidden;
+      border-radius: 52px;
+      background: var(--ink);
+      color: var(--light);
+      box-shadow: 0 28px 70px rgba(7, 8, 9, .14);
+    }
+    .research-field::before {
+      content: "CONTEXT";
+      position: absolute;
+      right: -28px;
+      bottom: -42px;
+      color: rgba(245, 244, 239, .045);
+      font: 700 214px/.8 "Barlow", sans-serif;
+      letter-spacing: -.075em;
+      pointer-events: none;
+    }
+    .agent-chain {
+      position: absolute;
+      left: 64px;
+      right: 64px;
+      top: 104px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      border-top: 1px solid var(--light-line);
+    }
+    .agent {
+      position: relative;
+      padding: 30px 12px 0;
+      color: rgba(245, 244, 239, .90);
+      font-size: 27px;
+      line-height: 1.25;
+      font-weight: 600;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .agent::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -7px;
+      width: 13px;
+      height: 13px;
+      transform: translateX(-50%);
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: var(--light);
+      box-shadow: 0 0 0 1px var(--light);
+    }
+    .agent:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -14px;
+      top: 24px;
+      color: rgba(245, 244, 239, .38);
+      font-size: 26px;
+      font-weight: 400;
+    }
+    .shared-state {
+      position: absolute;
+      left: 66px;
+      right: 66px;
+      top: 302px;
+      padding-top: 46px;
+      border-top: 1px solid var(--light-line);
+    }
+    .shared-state h3 {
+      font-size: 56px;
+      line-height: 1.12;
+      letter-spacing: -.04em;
+      font-weight: 600;
+    }
+    .shared-state p {
+      margin-top: 24px;
+      color: var(--light-soft);
+      font-size: 31px;
+      line-height: 1.5;
+    }
+    .next-cycle {
+      position: absolute;
+      left: 66px;
+      right: 66px;
+      bottom: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 28px;
+      border-top: 1px solid var(--light-line);
+      color: rgba(245, 244, 239, .78);
+      font-size: 30px;
+      line-height: 1.3;
+    }
+    .next-cycle::after {
+      content: "↗";
+      color: var(--light);
+      font: 700 48px/1 "Barlow", sans-serif;
+    }
+
+    /* E2-09 — 多类证据进入连续 Context */
+    .s09-title {
+      position: absolute;
+      left: 96px;
+      top: 124px;
+      width: 1650px;
+    }
+    .s09-title .main-title {
+      font-size: 69px;
+      line-height: 1.14;
+    }
+    .evidence-field {
+      position: absolute;
+      left: 96px;
+      right: 72px;
+      top: 360px;
+      bottom: 84px;
+      display: grid;
+      grid-template-columns: 1.05fr .72fr;
+      gap: 82px;
+    }
+    .evidence-lines {
+      border-top: 1px solid var(--line);
+    }
+    .evidence-line {
+      position: relative;
+      min-height: 152px;
+      padding: 34px 80px 30px 4px;
+      border-bottom: 1px solid var(--line);
+      font-size: 34px;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+    .evidence-line::after {
+      content: "→";
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(7, 8, 9, .24);
+      font-size: 32px;
+      font-weight: 400;
+    }
+    .evidence-line span {
+      color: var(--soft);
+      font-weight: 400;
+    }
+    .context-reservoir {
+      position: relative;
+      overflow: hidden;
+      border-radius: 50px;
+      background: var(--ink);
+      color: var(--light);
+      padding: 58px 62px;
+    }
+    .context-reservoir::after {
+      content: "CONTEXT";
+      position: absolute;
+      right: -26px;
+      bottom: -24px;
+      color: rgba(245, 244, 239, .035);
+      font: 700 150px/.8 "Barlow", sans-serif;
+      letter-spacing: -.06em;
+    }
+    .context-reservoir h3 {
+      position: relative;
+      z-index: 2;
+      font-size: 50px;
+      line-height: 1.15;
+      font-weight: 600;
+    }
+    .context-reservoir p {
+      position: absolute;
+      left: 62px;
+      right: 62px;
+      bottom: 74px;
+      z-index: 2;
+      padding-top: 26px;
+      border-top: 1px solid var(--light-line);
+      color: rgba(245, 244, 239, .68);
+      font-size: 29px;
+      line-height: 1.5;
+    }
+
+    /* E2-10 — 权限决定阶段 */
+    .s10-title {
+      position: absolute;
+      left: 96px;
+      top: 108px;
+      width: 1720px;
+    }
+    .s10-title .main-title {
+      font-size: 65px;
+      line-height: 1.14;
+    }
+    .permission-stage {
+      position: absolute;
+      left: 70px;
+      right: 70px;
+      top: 328px;
+      height: 544px;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+    }
+    .agent-permission {
+      position: relative;
+      overflow: hidden;
+      padding: 52px 62px;
+      border-radius: 50px 0 0 50px;
+      background: var(--ink);
+      color: var(--light);
+    }
+    .agent-permission::after {
+      content: "L4";
+      position: absolute;
+      right: -14px;
+      bottom: -40px;
+      color: rgba(245, 244, 239, .04);
+      font: 700 230px/.8 "Barlow", sans-serif;
+    }
+    .permission-label {
+      color: rgba(245, 244, 239, .56);
+      font-size: 25px;
+      line-height: 1;
+    }
+    .l4-state {
+      position: relative;
+      z-index: 2;
+      margin: 30px 0 0;
+      color: rgba(245, 244, 239, .88);
+      font-size: 30px;
+      line-height: 1.38;
+      font-weight: 600;
+    }
+    .permission-items {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px 58px;
+      margin-top: 58px;
+      font-size: 34px;
+      line-height: 1.35;
+      font-weight: 600;
+    }
+    .permission-items span {
+      padding-top: 20px;
+      border-top: 1px solid var(--light-line);
+    }
+    .human-permission {
+      padding: 52px 64px 44px 82px;
+      border-top: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      border-radius: 0 50px 50px 0;
+    }
+    .human-permission .permission-label { color: var(--soft); }
+    .human-permission h3 {
+      margin-top: 58px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      font-size: 36px;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+    .human-permission h3 + h3 { margin-top: 28px; }
+    .l4-caution {
+      margin-top: 54px;
+      color: var(--soft);
+      font-size: 29px;
+      line-height: 1.4;
+    }
+    .l4-caution strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .permission-gate {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      bottom: 52px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      padding-top: 23px;
+      border-top: 1px solid var(--line);
+      color: var(--soft);
+      font-size: 23px;
+      line-height: 1.2;
+      text-align: center;
+    }
+    .permission-gate span + span { border-left: 1px solid var(--line); }
+
+    /* E2-11 — Alpha 的大问题 */
+    .s11-question {
+      position: absolute;
+      left: 120px;
+      top: 188px;
+      z-index: 2;
+      width: 1260px;
+      padding-left: 58px;
+      border-left: 4px solid var(--ink);
+    }
+    .s11-question h2 {
+      font-size: 82px;
+      line-height: 1.22;
+      letter-spacing: -.055em;
+      font-weight: 600;
+    }
+    .alpha-mark {
+      position: absolute;
+      right: 24px;
+      bottom: 82px;
+      color: rgba(7, 8, 9, .045);
+      font: 700 292px/.8 "Barlow", sans-serif;
+      letter-spacing: -.08em;
+    }
+    .alpha-question-mark {
+      position: absolute;
+      right: 102px;
+      top: 170px;
+      color: rgba(7, 8, 9, .10);
+      font: 700 310px/.8 "Barlow", sans-serif;
+    }
+
+    /* E2-12 — 因子迁移为系统，研究链路被压缩 */
+    .s12-title {
+      position: absolute;
+      left: 96px;
+      top: 104px;
+      width: 1720px;
+    }
+    .s12-title .main-title {
+      font-size: 61px;
+      line-height: 1.18;
+    }
+    .migration-axis {
+      position: absolute;
+      left: 100px;
+      right: 100px;
+      top: 324px;
+      height: 144px;
+      display: grid;
+      grid-template-columns: 1fr 220px 1fr;
+      align-items: center;
+    }
+    .migration-axis .term {
+      font-size: 78px;
+      line-height: 1;
+      font-weight: 600;
+      letter-spacing: -.05em;
+    }
+    .migration-axis .term:last-child { text-align: right; }
+    .migration-axis .arrow {
+      color: rgba(7, 8, 9, .26);
+      font-size: 54px;
+      text-align: center;
+    }
+    .research-compression {
+      position: absolute;
+      left: 70px;
+      right: 70px;
+      top: 492px;
+      bottom: 60px;
+      overflow: hidden;
+      border-radius: 50px;
+      background: var(--ink);
+      color: var(--light);
+    }
+    .compression-chain {
+      position: absolute;
+      left: 86px;
+      right: 86px;
+      top: 76px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding-top: 34px;
+      border-top: 1px solid var(--light-line);
+    }
+    .compression-step {
+      position: relative;
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 600;
+      text-align: center;
+    }
+    .compression-step::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -42px;
+      width: 12px;
+      height: 12px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: var(--light);
+      box-shadow: 0 0 0 2px var(--ink), 0 0 0 3px var(--light);
+    }
+    .compression-step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -8px;
+      color: rgba(245, 244, 239, .34);
+      font-size: 26px;
+      font-weight: 400;
+    }
+    .compression-consequences {
+      position: absolute;
+      left: 94px;
+      right: 94px;
+      bottom: 60px;
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      gap: 100px;
+      padding-top: 28px;
+      border-top: 1px solid var(--light-line);
+    }
+    .compression-consequences p {
+      color: rgba(245, 244, 239, .66);
+      font-size: 28px;
+      line-height: 1.5;
+    }
+    .compression-consequences strong {
+      color: var(--light);
+      font-weight: 600;
+    }
+
+    /* E2-13 — 开放编辑场 */
+    .s13-title {
+      position: absolute;
+      left: 94px;
+      top: 145px;
+      right: 88px;
+    }
+    .s13-title .main-title {
+      font-size: 72px;
+      white-space: nowrap;
+    }
+    .difference-grid {
+      position: absolute;
+      left: 92px;
+      right: 92px;
+      top: 360px;
+      bottom: 88px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border-top: 1px solid rgba(7, 8, 9, .28);
+      border-bottom: 1px solid rgba(7, 8, 9, .12);
+    }
+    .difference {
+      position: relative;
+      padding: 44px 58px 34px 0;
+    }
+    .difference + .difference {
+      padding-left: 58px;
+      border-left: 1px solid rgba(7, 8, 9, .12);
+    }
+    .difference .num {
+      color: var(--ghost);
+      font: 700 128px/.86 "Barlow", sans-serif;
+      letter-spacing: -.07em;
+    }
+    .difference h3 {
+      margin-top: 42px;
+      font-size: 48px;
+      line-height: 1.12;
+      letter-spacing: -.035em;
+      font-weight: 600;
+    }
+    .difference p {
+      margin-top: 22px;
+      color: rgba(7, 8, 9, .62);
+      font-size: 30px;
+      line-height: 1.5;
+    }
+    .difference .examples {
+      position: absolute;
+      left: 0;
+      right: 58px;
+      bottom: 42px;
+      padding-top: 26px;
+      border-top: 1px solid rgba(7, 8, 9, .14);
+      color: var(--ink);
+      font-size: 27px;
+      line-height: 1.65;
+    }
+    .difference + .difference .examples { left: 58px; }
+    .difference:nth-child(3) { padding-right: 0; }
+    .difference:nth-child(3) .examples { right: 0; }
+
+    /* E2-14 — 两条差异路径继续被 Agent 压缩 */
+    .s14-title {
+      position: absolute;
+      left: 96px;
+      top: 112px;
+      width: 1700px;
+    }
+    .s14-title .main-title {
+      font-size: 64px;
+      line-height: 1.16;
+    }
+    .compression-paths {
+      position: absolute;
+      left: 96px;
+      right: 72px;
+      top: 360px;
+      height: 462px;
+      padding-right: 480px;
+    }
+    .compression-row {
+      position: relative;
+      height: 220px;
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      align-items: center;
+      border-top: 1px solid var(--line);
+    }
+    .compression-row:last-of-type { border-bottom: 1px solid var(--line); }
+    .compression-row h3 {
+      font-size: 46px;
+      line-height: 1.15;
+      font-weight: 600;
+    }
+    .compression-row p {
+      color: var(--soft);
+      font-size: 31px;
+      line-height: 1.45;
+    }
+    .compression-row::after {
+      content: "→";
+      position: absolute;
+      right: 28px;
+      color: rgba(7, 8, 9, .26);
+      font-size: 34px;
+    }
+    .agent-range {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 420px;
+      height: 440px;
+      overflow: hidden;
+      border-radius: 50px;
+      background: var(--ink);
+      color: var(--light);
+      padding: 58px 54px;
+    }
+    .agent-range::after {
+      content: "AGENT";
+      position: absolute;
+      right: -20px;
+      bottom: -20px;
+      color: rgba(245, 244, 239, .035);
+      font: 700 130px/.8 "Barlow", sans-serif;
+    }
+    .agent-range h3 {
+      position: relative;
+      z-index: 2;
+      font-size: 47px;
+      line-height: 1.2;
+      font-weight: 600;
+    }
+    .agent-range p {
+      position: absolute;
+      left: 54px;
+      right: 54px;
+      bottom: 58px;
+      z-index: 2;
+      padding-top: 24px;
+      border-top: 1px solid var(--light-line);
+      color: rgba(245, 244, 239, .66);
+      font-size: 27px;
+      line-height: 1.45;
+    }
+    .compression-outlook {
+      position: absolute;
+      left: 100px;
+      right: 100px;
+      bottom: 66px;
+      color: var(--soft);
+      font-size: 31px;
+      line-height: 1.45;
+    }
+    .compression-outlook strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* E2-15 — L2 作为专业能力系统 */
+    .s15-title {
+      position: absolute;
+      left: 96px;
+      top: 112px;
+      width: 1600px;
+    }
+    .s15-title .main-title {
+      font-size: 70px;
+      line-height: 1.14;
+    }
+    .l2-intro {
+      position: absolute;
+      left: 96px;
+      top: 350px;
+      width: 430px;
+    }
+    .l2-intro .code {
+      color: var(--ghost);
+      font: 700 142px/.86 "Barlow", "Alibaba", sans-serif;
+      letter-spacing: -.07em;
+    }
+    .l2-intro p {
+      margin-top: 70px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+      color: var(--soft);
+      font-size: 31px;
+      line-height: 1.55;
+    }
+    .l2-intro strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .capability-system {
+      position: absolute;
+      left: 604px;
+      right: 58px;
+      top: 328px;
+      bottom: 58px;
+      overflow: hidden;
+      border-radius: 50px;
+      background: var(--ink);
+      color: var(--light);
+      padding: 48px 64px;
+    }
+    .capability-system::after {
+      content: "SYSTEM";
+      position: absolute;
+      right: -20px;
+      bottom: -22px;
+      color: rgba(245, 244, 239, .035);
+      font: 700 176px/.8 "Barlow", sans-serif;
+      letter-spacing: -.06em;
+    }
+    .capability-layer {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      align-items: center;
+      min-height: 190px;
+      border-top: 1px solid var(--light-line);
+    }
+    .capability-layer:last-of-type { border-bottom: 1px solid var(--light-line); }
+    .capability-layer h3 {
+      font-size: 34px;
+      line-height: 1.2;
+      font-weight: 600;
+    }
+    .capability-layer p {
+      color: rgba(245, 244, 239, .68);
+      font-size: 27px;
+      line-height: 1.6;
+    }
+
+    /* E2-16 — 中央 Context 核心 */
+    .s16-title {
+      position: absolute;
+      left: 94px;
+      top: 128px;
+      width: 1570px;
+    }
+    .s16-title .main-title {
+      font-size: 70px;
+      line-height: 1.14;
+    }
+    .evolution {
+      position: absolute;
+      left: 94px;
+      right: 94px;
+      top: 382px;
+      height: 508px;
+      display: grid;
+      grid-template-columns: 520px 1fr 520px;
+      align-items: center;
+    }
+    .level {
+      position: relative;
+      height: 100%;
+      padding-top: 24px;
+    }
+    .level-code {
+      color: var(--ghost);
+      font: 700 134px/.78 "Barlow", sans-serif;
+      letter-spacing: -.075em;
+    }
+    .level h3 {
+      margin-top: 38px;
+      font-size: 39px;
+      line-height: 1.15;
+      font-weight: 600;
+    }
+    .capabilities {
+      display: grid;
+      gap: 19px;
+      margin-top: 40px;
+    }
+    .capabilities span {
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 30px;
+      line-height: 1.2;
+    }
+    .l3-copy {
+      margin-top: 36px;
+      color: rgba(7, 8, 9, .64);
+      font-size: 30px;
+      line-height: 1.65;
+    }
+    .context-core {
+      position: relative;
+      z-index: 2;
+      width: 510px;
+      height: 430px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 58px;
+      border-radius: 50px;
+      background: var(--ink);
+      color: var(--light);
+      box-shadow: 0 30px 72px rgba(7, 8, 9, .16);
+    }
+    .context-core::before,
+    .context-core::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 118px;
+      height: 1px;
+      background: rgba(7, 8, 9, .34);
+    }
+    .context-core::before { left: -118px; }
+    .context-core::after { right: -118px; }
+    .context-core .arrow-left,
+    .context-core .arrow-right {
+      position: absolute;
+      top: calc(50% - 19px);
+      color: rgba(7, 8, 9, .58);
+      font: 700 38px/1 "Barlow", sans-serif;
+    }
+    .context-core .arrow-left { left: -18px; }
+    .context-core .arrow-right { right: -118px; }
+    .context-core strong {
+      display: block;
+      font-size: 58px;
+      line-height: 1.14;
+      letter-spacing: -.04em;
+      font-weight: 600;
+    }
+    .context-core p {
+      margin-top: 30px;
+      color: var(--light-soft);
+      font-size: 29px;
+      line-height: 1.6;
+    }
+    .panda-position {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      bottom: 52px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      color: rgba(7, 8, 9, .62);
+      font-size: 32px;
+      line-height: 1.4;
+      text-align: center;
+    }
+    .panda-position strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* E2-17 — 亮场标题接住 E2-16，局部暗场完成系统收束 */
+    .s17 {
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .final-title {
+      position: absolute;
+      left: 96px;
+      right: 128px;
+      top: 150px;
+      z-index: 3;
+    }
+    .final-title h2 {
+      max-width: 1550px;
+      font-size: 78px;
+      line-height: 1.14;
+      letter-spacing: -.052em;
+      font-weight: 600;
+    }
+    .final-system {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 444px;
+      bottom: 0;
+      overflow: hidden;
+      border-radius: 56px 56px 0 0;
+      background: var(--ink);
+      color: var(--light);
+    }
+    .final-system::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 38%;
+      background: radial-gradient(circle at 76% 20%, rgba(245, 244, 239, .05) 0 1px, transparent 1.5px) 0 0 / 22px 22px;
+      -webkit-mask-image: linear-gradient(180deg, transparent, #000);
+      mask-image: linear-gradient(180deg, transparent, #000);
+    }
+    .final-flow {
+      position: absolute;
+      left: 124px;
+      right: 124px;
+      top: 96px;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      align-items: start;
+      padding-top: 42px;
+      border-top: 1px solid rgba(245, 244, 239, .26);
+    }
+    .final-step {
+      position: relative;
+      padding: 0 12px;
+      color: rgba(245, 244, 239, .86);
+      font-size: 28px;
+      line-height: 1.25;
+      font-weight: 600;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .final-step::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -49px;
+      width: 13px;
+      height: 13px;
+      transform: translateX(-50%);
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: var(--light);
+      box-shadow: 0 0 0 1px var(--light);
+    }
+    .final-step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -14px;
+      top: -3px;
+      color: rgba(245, 244, 239, .34);
+      font-size: 28px;
+      font-weight: 400;
+    }
+    .final-statement {
+      position: absolute;
+      left: 128px;
+      right: 128px;
+      bottom: 64px;
+      z-index: 3;
+      padding-top: 30px;
+      border-top: 1px solid rgba(245, 244, 239, .18);
+      display: grid;
+      grid-template-columns: .88fr 1.12fr;
+      gap: 92px;
+      align-items: end;
+    }
+    .final-statement p {
+      color: rgba(245, 244, 239, .66);
+      font-size: 30px;
+      line-height: 1.5;
+    }
+    .final-statement strong {
+      display: block;
+      color: var(--light);
+      font-size: 34px;
+      line-height: 1.38;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* O14 — 六页静态关系精修：让深色对象随内容阶段演化 */
+
+    /* E2-04：提高阶段说明的远距可读性 */
+    .stage p { font-size: 26px; }
+
+    /* E2-05：动作由开放人工场进入斜切 AI 行动场 */
+    .action-transfer {
+      left: 96px;
+      right: 0;
+      top: 352px;
+      bottom: 126px;
+      grid-template-columns: 610px 1fr;
+      gap: 0;
+    }
+    .l0-field {
+      z-index: 2;
+      padding: 20px 90px 0 0;
+    }
+    .l0-field::after {
+      content: "";
+      position: absolute;
+      left: 260px;
+      right: -120px;
+      top: 272px;
+      z-index: -1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--line), rgba(7, 8, 9, .44));
+    }
+    .l0-actions {
+      margin-top: 48px;
+      font-size: 43px;
+    }
+    .l1-action {
+      border-radius: 0;
+      clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
+      padding: 56px 82px 52px 154px;
+    }
+    .l1-action .action-code { font-size: 102px; }
+    .action-flow {
+      grid-template-columns: .64fr 70px 1.36fr;
+      margin-top: 74px;
+    }
+    .action-flow .human { font-size: 32px; }
+    .action-flow .ai { font-size: 37px; }
+    .action-boundary { font-size: 32px; }
+
+    /* E2-06：流程在开放空间中建立，Skills 作为承载基座 */
+    .skill-pipeline {
+      left: 96px;
+      right: 96px;
+      top: 334px;
+      height: 486px;
+      overflow: visible;
+      border-radius: 0;
+      background: transparent;
+      color: var(--ink);
+    }
+    .skill-pipeline::after {
+      right: 30px;
+      bottom: -4px;
+      z-index: 3;
+      color: rgba(245, 244, 239, .055);
+      font-size: 132px;
+    }
+    .pipeline-flow {
+      left: 0;
+      right: 0;
+      top: 38px;
+      height: 244px;
+      padding-top: 0;
+      border-top: 0;
+    }
+    .pipeline-flow::before {
+      content: "";
+      position: absolute;
+      left: 76px;
+      right: 76px;
+      top: 58px;
+      height: 3px;
+      background: var(--ink);
+    }
+    .pipeline-step {
+      padding: 104px 20px 0;
+      font-size: 30px;
+    }
+    .pipeline-step::before {
+      top: 48px;
+      width: 18px;
+      height: 18px;
+      border: 3px solid var(--paper);
+      background: var(--ink);
+      box-shadow: 0 0 0 1px var(--ink);
+    }
+    .pipeline-step:not(:last-child)::after { content: ""; }
+    .skills-meaning {
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      padding: 0 58px;
+      border-top: 0;
+      background: var(--ink);
+      color: rgba(245, 244, 239, .70);
+      font-size: 31px;
+    }
+    .role-boundary {
+      bottom: 46px;
+      font-size: 30px;
+    }
+
+    /* E2-07：AI 执行循环成为圆形主对象，人负责研究路线 */
+    .division-field {
+      left: 96px;
+      right: 96px;
+      top: 346px;
+      bottom: 76px;
+      display: block;
+    }
+    .executor-field {
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 540px;
+      height: 540px;
+      padding: 82px;
+      border-radius: 50%;
+      box-shadow: 0 28px 70px rgba(7, 8, 9, .14);
+    }
+    .executor-field::before {
+      content: "";
+      position: absolute;
+      inset: -18px;
+      border: 1px solid rgba(7, 8, 9, .20);
+      border-radius: 50%;
+    }
+    .executor-field h3 { font-size: 56px; }
+    .executor-loop {
+      margin-top: 68px;
+      padding-top: 28px;
+      font-size: 32px;
+    }
+    .executor-loop strong { font-size: 35px; }
+    .human-field {
+      position: absolute;
+      left: 650px;
+      right: 0;
+      top: 34px;
+      bottom: 0;
+      padding: 0 0 0 82px;
+      border: 0;
+      border-radius: 0;
+    }
+    .human-field::before {
+      content: "";
+      position: absolute;
+      left: -132px;
+      right: 0;
+      top: 76px;
+      height: 1px;
+      background: var(--line);
+    }
+    .human-field h3 {
+      position: relative;
+      z-index: 2;
+      width: max-content;
+      padding-right: 30px;
+      background: var(--paper);
+      font-size: 56px;
+    }
+    .human-tasks {
+      margin-top: 68px;
+      border-top: 1px solid var(--line);
+    }
+    .human-tasks span {
+      padding: 24px 4px;
+      font-size: 34px;
+    }
+    .execution-conclusion {
+      left: 0;
+      right: 0;
+      bottom: 26px;
+      font-size: 32px;
+    }
+
+    /* E2-10：权限必须跨越明确门槛，不再是黑白双卡 */
+    .permission-stage {
+      left: 70px;
+      right: 0;
+      top: 326px;
+      height: 548px;
+      grid-template-columns: 1.12fr .88fr;
+    }
+    .agent-permission {
+      border-radius: 0;
+      clip-path: polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%);
+      padding: 54px 132px 54px 62px;
+    }
+    .human-permission {
+      padding: 54px 76px 44px 118px;
+      border: 0;
+      border-radius: 0;
+    }
+    .permission-label { font-size: 27px; }
+    .permission-items { font-size: 36px; }
+    .human-permission h3 { font-size: 38px; }
+    .l4-caution { font-size: 31px; }
+    .permission-gate { font-size: 25px; }
+
+    /* E2-14：Agent 能力范围作为右侧持续扩张的前沿 */
+    .compression-paths {
+      right: 0;
+      padding-right: 520px;
+    }
+    .compression-row {
+      grid-template-columns: 430px 1fr;
+    }
+    .compression-row p { font-size: 33px; }
+    .agent-range {
+      right: 0;
+      top: -16px;
+      width: 500px;
+      height: 476px;
+      padding: 72px 64px 54px 132px;
+      border-radius: 248px 0 0 248px;
+    }
+    .agent-range h3 {
+      margin-top: 44px;
+      font-size: 50px;
+    }
+    .agent-range p {
+      left: 132px;
+      right: 64px;
+      bottom: 72px;
+      font-size: 29px;
+    }
+    .compression-outlook { font-size: 33px; }
+
+    /* E2-15：E2-14 的能力前沿扩展为 L2 专业系统面 */
+    .capability-system {
+      left: 594px;
+      right: 0;
+      top: 306px;
+      bottom: 0;
+      padding: 52px 92px 0 82px;
+      border-radius: 70px 0 0 0;
+    }
+    .capability-layer {
+      min-height: 210px;
+      grid-template-columns: 280px 1fr;
+    }
+    .capability-layer h3 { font-size: 37px; }
+    .capability-layer p { font-size: 29px; }
+    .l2-intro p { font-size: 33px; }
+
+    /* O15 — 静态收口：让连续研究、Context 沉积与 L2→L3 协同成为不同的系统关系 */
+
+    /* E2-08：连续研究是一条跨 Agent、跨轮次保持状态的时间轴 */
+    .s08-statement {
+      left: 96px;
+      top: 120px;
+      width: 1660px;
+    }
+    .s08-statement .main-title {
+      font-size: 66px;
+      line-height: 1.15;
+    }
+    .research-continuum {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 410px;
+      height: 438px;
+      overflow: hidden;
+      background: var(--ink);
+      color: var(--light);
+    }
+    .research-continuum::after {
+      content: "CONTINUOUS";
+      position: absolute;
+      right: -26px;
+      bottom: -40px;
+      color: rgba(245, 244, 239, .038);
+      font: 700 194px/.8 "Barlow", sans-serif;
+      letter-spacing: -.075em;
+      pointer-events: none;
+    }
+    .research-cycle {
+      position: absolute;
+      left: 98px;
+      right: 98px;
+      top: 92px;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: start;
+      padding-top: 34px;
+      border-top: 1px solid rgba(245, 244, 239, .24);
+    }
+    .cycle-agent {
+      position: relative;
+      padding: 0 18px;
+      color: rgba(245, 244, 239, .90);
+      font-size: 31px;
+      line-height: 1.25;
+      font-weight: 600;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .cycle-agent::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -42px;
+      width: 15px;
+      height: 15px;
+      transform: translateX(-50%);
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: var(--light);
+      box-shadow: 0 0 0 1px var(--light);
+    }
+    .cycle-agent:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -16px;
+      top: -2px;
+      color: rgba(245, 244, 239, .34);
+      font-size: 29px;
+      font-weight: 400;
+    }
+    .memory-rail {
+      position: absolute;
+      left: 98px;
+      right: 98px;
+      bottom: 54px;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 430px 1fr 310px;
+      gap: 46px;
+      align-items: end;
+      padding-top: 30px;
+      border-top: 1px solid rgba(245, 244, 239, .20);
+    }
+    .memory-rail strong {
+      color: var(--light);
+      font-size: 39px;
+      line-height: 1.2;
+      font-weight: 600;
+    }
+    .memory-rail span {
+      color: rgba(245, 244, 239, .72);
+      font-size: 30px;
+      line-height: 1.45;
+    }
+    .memory-rail em {
+      color: rgba(245, 244, 239, .90);
+      font-size: 30px;
+      line-height: 1.35;
+      font-style: normal;
+      font-weight: 600;
+      text-align: right;
+    }
+    .s08 .human-boundary {
+      left: 98px;
+      right: 98px;
+      bottom: 54px;
+      width: auto;
+      padding-top: 25px;
+      border-top: 1px solid var(--line);
+      color: rgba(7, 8, 9, .66);
+      font-size: 31px;
+      line-height: 1.45;
+    }
+
+    /* E2-09：回测、市场状态与长期经验沉积为连续 Context */
+    .s09-title {
+      left: 96px;
+      top: 118px;
+      width: 1660px;
+    }
+    .s09-title .main-title {
+      font-size: 68px;
+      line-height: 1.14;
+    }
+    .evidence-deposition {
+      position: absolute;
+      left: 96px;
+      right: 0;
+      top: 330px;
+      bottom: 0;
+    }
+    .evidence-streams {
+      position: absolute;
+      left: 0;
+      top: 16px;
+      width: 1030px;
+      display: grid;
+      grid-template-rows: repeat(3, 176px);
+      border-top: 1px solid var(--line);
+    }
+    .evidence-source {
+      position: relative;
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .evidence-source::after {
+      content: "→";
+      position: absolute;
+      right: -52px;
+      color: rgba(7, 8, 9, .28);
+      font-size: 34px;
+      font-weight: 400;
+    }
+    .evidence-source .source-code {
+      color: var(--ghost);
+      font: 700 62px/1 "Barlow", sans-serif;
+      letter-spacing: -.05em;
+    }
+    .evidence-source p {
+      color: var(--ink);
+      font-size: 33px;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+    .evidence-source p span {
+      color: rgba(7, 8, 9, .58);
+      font-weight: 400;
+    }
+    .context-bank {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 666px;
+      overflow: hidden;
+      padding: 132px 82px 74px 190px;
+      border-radius: 360px 0 0 0;
+      background: var(--ink);
+      color: var(--light);
+    }
+    .context-bank::after {
+      content: "CONTEXT";
+      position: absolute;
+      right: -26px;
+      bottom: -22px;
+      color: rgba(245, 244, 239, .038);
+      font: 700 158px/.8 "Barlow", sans-serif;
+      letter-spacing: -.065em;
+    }
+    .context-bank h3 {
+      position: relative;
+      z-index: 2;
+      font-size: 58px;
+      line-height: 1.12;
+      letter-spacing: -.035em;
+      font-weight: 600;
+    }
+    .context-bank p {
+      position: absolute;
+      left: 190px;
+      right: 74px;
+      bottom: 78px;
+      z-index: 2;
+      padding-top: 28px;
+      border-top: 1px solid rgba(245, 244, 239, .22);
+      color: rgba(245, 244, 239, .78);
+      font-size: 31px;
+      line-height: 1.5;
+    }
+
+    /* E2-13：保留三方向的清晰度，用不等宽编辑场削弱标准三栏感 */
+    .difference-grid {
+      grid-template-columns: .88fr 1.02fr 1.18fr;
+      border-bottom: 0;
+    }
+    .difference p {
+      color: rgba(7, 8, 9, .66);
+      font-size: 31px;
+    }
+    .difference .examples { font-size: 29px; }
+
+    /* E2-16：Context 从中央组件扩展为 L2 与 L3 共用的系统层 */
+    .s16-title {
+      left: 94px;
+      top: 116px;
+      width: 1650px;
+    }
+    .s16-title .main-title {
+      font-size: 68px;
+      line-height: 1.14;
+    }
+    .context-evolution {
+      position: absolute;
+      inset: 0;
+    }
+    .evolution-levels {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      top: 354px;
+      height: 210px;
+      display: grid;
+      grid-template-columns: 1fr 150px 1fr;
+      align-items: stretch;
+    }
+    .evolution-level {
+      position: relative;
+      padding: 0 6px 28px;
+      border-bottom: 1px solid rgba(7, 8, 9, .24);
+    }
+    .evolution-level::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -58px;
+      width: 1px;
+      height: 58px;
+      background: rgba(7, 8, 9, .30);
+    }
+    .evolution-level .level-code {
+      display: inline-block;
+      margin-right: 28px;
+      font-size: 108px;
+      vertical-align: middle;
+    }
+    .evolution-level h3 {
+      display: inline-block;
+      max-width: 520px;
+      margin: 0;
+      font-size: 39px;
+      line-height: 1.18;
+      vertical-align: middle;
+    }
+    .level-bridge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(7, 8, 9, .34);
+      font: 700 44px/1 "Barlow", sans-serif;
+    }
+    .context-platform {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 596px;
+      bottom: 0;
+      overflow: hidden;
+      padding: 54px 96px 48px;
+      border-radius: 66px 66px 0 0;
+      background: var(--ink);
+      color: var(--light);
+    }
+    .context-platform::after {
+      content: "CONTEXT";
+      position: absolute;
+      right: -24px;
+      bottom: -30px;
+      color: rgba(245, 244, 239, .035);
+      font: 700 210px/.8 "Barlow", sans-serif;
+      letter-spacing: -.07em;
+    }
+    .platform-heading {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: baseline;
+      gap: 36px;
+    }
+    .platform-heading strong {
+      font-size: 64px;
+      line-height: 1.1;
+      letter-spacing: -.04em;
+      font-weight: 600;
+    }
+    .platform-heading span {
+      color: rgba(245, 244, 239, .66);
+      font-size: 31px;
+    }
+    .platform-relations {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      margin-top: 42px;
+      padding-top: 26px;
+      border-top: 1px solid rgba(245, 244, 239, .20);
+    }
+    .platform-relations p {
+      color: rgba(245, 244, 239, .76);
+      font-size: 30px;
+      line-height: 1.45;
+    }
+    .context-position {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      bottom: 46px;
+      z-index: 2;
+      color: rgba(245, 244, 239, .72);
+      font-size: 31px;
+      line-height: 1.4;
+      text-align: right;
+    }
+    .context-position strong {
+      color: var(--light);
+      font-weight: 600;
+    }
+
+    /* O15：只提高现场阅读所需的局部灰阶与正文尺度 */
+    .compression-row p,
+    .compression-outlook,
+    .l2-intro p {
+      color: rgba(7, 8, 9, .64);
+    }
+    .agent-range p { color: rgba(245, 244, 239, .74); }
+    .capability-layer p {
+      color: rgba(245, 244, 239, .76);
+      font-size: 30px;
+    }
+    .final-statement p {
+      color: rgba(245, 244, 239, .74);
+      font-size: 32px;
+    }
+
+    /* O16 — 大屏静态精修：先修现场阅读，再提高注意力与空间关系 */
+
+    /* E2-04：五级仍是同一坐标，不再依赖窄栏分隔来表达阶段 */
+    .s04-title {
+      top: 108px;
+      width: 1740px;
+    }
+    .s04-title .main-title { font-size: 66px; }
+    .stage-axis {
+      left: 76px;
+      right: 76px;
+      top: 304px;
+      height: 552px;
+    }
+    .stage-axis::before {
+      left: 34px;
+      right: 34px;
+      top: 142px;
+      height: 2px;
+    }
+    .stage { padding: 0 30px; }
+    .stage + .stage { border-left: 0; }
+    .stage::before {
+      left: 50%;
+      top: 133px;
+      width: 18px;
+      height: 18px;
+      transform: translateX(-50%);
+      border-width: 3px;
+    }
+    .stage .code { font-size: 112px; }
+    .stage h3 {
+      margin-top: 94px;
+      font-size: 35px;
+      line-height: 1.18;
+    }
+    .stage p {
+      margin-top: 24px;
+      color: rgba(7, 8, 9, .66);
+      font-size: 30px;
+      line-height: 1.45;
+    }
+    .coordinate-strip {
+      bottom: 46px;
+      height: 106px;
+      border-radius: 53px;
+    }
+    .coordinate-strip span { font-size: 31px; }
+
+    /* E2-05：唯一需要现场读到的基线说明不再退化成脚注 */
+    .l0-field p { font-size: 32px; }
+
+    /* E2-06：流程节点与 Skills 基座形成一体，角色边界成为第二阅读层 */
+    .s06-title .main-title { font-size: 69px; }
+    .skill-pipeline {
+      top: 316px;
+      height: 512px;
+    }
+    .skill-pipeline::after {
+      z-index: 1;
+      right: 34px;
+      bottom: -10px;
+      font-size: 146px;
+    }
+    .pipeline-flow {
+      top: 18px;
+      height: 280px;
+    }
+    .pipeline-flow::before { top: 66px; }
+    .pipeline-step {
+      padding: 124px 18px 0;
+      font-size: 34px;
+      line-height: 1.25;
+    }
+    .pipeline-step::before {
+      top: 56px;
+      width: 20px;
+      height: 20px;
+    }
+    .skills-meaning {
+      height: 182px;
+      padding: 0 68px;
+      color: rgba(245, 244, 239, .78);
+      font-size: 38px;
+      line-height: 1.35;
+    }
+    .skills-meaning strong { font-size: 40px; }
+    .role-boundary {
+      left: 104px;
+      right: 104px;
+      bottom: 38px;
+      gap: 94px;
+      font-size: 34px;
+    }
+
+    /* E2-08—10：保留系统关系，只提高观众必须读到的对象与约束 */
+    .cycle-agent { font-size: 34px; }
+    .memory-rail {
+      grid-template-columns: 470px 1fr 330px;
+      gap: 44px;
+    }
+    .memory-rail strong { font-size: 40px; }
+    .memory-rail span,
+    .memory-rail em { font-size: 32px; }
+    .s08 .human-boundary { font-size: 33px; }
+
+    .evidence-source p { font-size: 35px; }
+    .context-bank p { font-size: 33px; }
+
+    .permission-label { font-size: 30px; }
+    .permission-items { font-size: 37px; }
+    .human-permission h3 { font-size: 40px; }
+    .l4-caution { font-size: 33px; }
+    .permission-gate { font-size: 30px; }
+
+    /* E2-12：压缩链路与两条后果从说明文字提升为主体证据 */
+    .compression-step { font-size: 32px; }
+    .compression-consequences p {
+      color: rgba(245, 244, 239, .76);
+      font-size: 31px;
+    }
+
+    /* E2-13：三种差异保持平行，以共享坐标而非三张等宽卡片呈现 */
+    .s13-title { top: 132px; }
+    .difference-grid {
+      left: 76px;
+      right: 76px;
+      top: 336px;
+      bottom: 72px;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 0;
+      border-bottom: 0;
+    }
+    .difference-grid::before {
+      content: "";
+      position: absolute;
+      left: 46px;
+      right: 46px;
+      top: 126px;
+      height: 2px;
+      background: rgba(7, 8, 9, .30);
+    }
+    .difference {
+      position: relative;
+      padding: 0 46px 34px;
+    }
+    .difference + .difference {
+      padding-left: 46px;
+      border-left: 0;
+    }
+    .difference::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 117px;
+      width: 18px;
+      height: 18px;
+      transform: translateX(-50%);
+      border: 3px solid var(--paper);
+      border-radius: 50%;
+      background: var(--ink);
+      box-shadow: 0 0 0 1px var(--ink);
+    }
+    .difference .num {
+      font-size: 118px;
+      text-align: center;
+    }
+    .difference h3 {
+      margin-top: 78px;
+      font-size: 47px;
+      line-height: 1.13;
+      text-align: center;
+    }
+    .difference p {
+      margin-top: 24px;
+      color: rgba(7, 8, 9, .68);
+      font-size: 33px;
+      line-height: 1.45;
+      text-align: center;
+    }
+    .difference .examples,
+    .difference + .difference .examples {
+      left: 46px;
+      right: 46px;
+      bottom: 30px;
+      padding-top: 24px;
+      color: var(--ink);
+      font-size: 31px;
+      line-height: 1.58;
+      text-align: center;
+    }
+    .difference:nth-child(3) { padding-right: 46px; }
+    .difference:nth-child(3) .examples { right: 46px; }
+
+    /* E2-14：差异仍会被压缩，必要说明不再藏在灰色小字中 */
+    .compression-row p { font-size: 34px; }
+    .agent-range p { font-size: 32px; }
+    .compression-outlook { font-size: 35px; }
+
+    /* E2-15：先回答“为什么是 L2”，右侧能力系统再提供证据 */
+    .s15-title {
+      top: 106px;
+      width: 1700px;
+    }
+    .s15-title .main-title { font-size: 72px; }
+    .l2-intro {
+      top: 326px;
+      width: 472px;
+    }
+    .l2-intro .code { font-size: 128px; }
+    .l2-intro p {
+      margin-top: 40px;
+      padding-top: 26px;
+      color: rgba(7, 8, 9, .70);
+      font-size: 39px;
+      line-height: 1.42;
+    }
+    .capability-system {
+      left: 650px;
+      top: 296px;
+      padding: 54px 86px 0 82px;
+    }
+    .capability-layer {
+      min-height: 220px;
+      grid-template-columns: 290px 1fr;
+    }
+    .capability-layer h3 { font-size: 40px; }
+    .capability-layer p {
+      color: rgba(245, 244, 239, .80);
+      font-size: 33px;
+    }
+
+    /* E2-16：L2、L3 与 Context 的共用关系保持不变，提高关系说明的权重 */
+    .evolution-level h3 { font-size: 42px; }
+    .platform-heading span { font-size: 34px; }
+    .platform-relations p { font-size: 33px; }
+    .context-position { font-size: 34px; }
+
+    /* E2-17：流程是收束主对象，结论进入暗场中央而不是沉在页脚 */
+    .final-title { top: 126px; }
+    .final-title h2 { font-size: 80px; }
+    .final-system {
+      top: 420px;
+      border-radius: 64px 64px 0 0;
+    }
+    .final-flow {
+      top: 88px;
+      padding-top: 46px;
+    }
+    .final-step { font-size: 34px; }
+    .final-step::before { top: -53px; }
+    .final-step:not(:last-child)::after {
+      top: -2px;
+      font-size: 30px;
+    }
+    .final-statement {
+      top: 330px;
+      bottom: auto;
+      grid-template-columns: .82fr 1.18fr;
+      gap: 110px;
+      align-items: start;
+      padding-top: 34px;
+    }
+    .final-statement p {
+      color: rgba(245, 244, 239, .78);
+      font-size: 36px;
+      line-height: 1.45;
+    }
+    .final-statement strong {
+      font-size: 44px;
+      line-height: 1.34;
+    }
+
+    /* O19 — 官网真实机制的演示转译 */
+    .hero-scan {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.46);
+      transform-origin: right center;
+      will-change: opacity, transform;
+      mix-blend-mode: screen;
+      filter:
+        brightness(1.06)
+        drop-shadow(0 0 8px rgba(220, 233, 255, .36))
+        drop-shadow(0 0 24px rgba(255, 245, 218, .18));
+    }
+    .hero-scan.is-ready { opacity: 1; }
+    .hero-depth-glow {
+      position: absolute;
+      right: 0;
+      top: 0;
+      z-index: 1;
+      width: 58%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 72% 42%, rgba(255,255,255,.12), transparent 24%),
+        radial-gradient(circle at 78% 52%, rgba(255,255,255,.07), transparent 42%);
+      mix-blend-mode: screen;
+      filter: blur(18px);
+    }
+    .official-motion {
+      position: absolute;
+      pointer-events: none;
+    }
+    .continuum-motion {
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .continuum-trace,
+    .final-trace {
+      fill: none;
+      stroke: rgba(245, 244, 239, .72);
+      stroke-linecap: round;
+      stroke-width: 2.4;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      filter: drop-shadow(0 0 10px rgba(245, 244, 239, .32));
+    }
+    .continuum-dash,
+    .final-dash {
+      fill: none;
+      stroke: rgba(245, 244, 239, .38);
+      stroke-linecap: round;
+      stroke-width: 2;
+      stroke-dasharray: 12 14;
+      opacity: 0;
+    }
+    .continuum-marker,
+    .final-marker {
+      position: absolute;
+      z-index: 2;
+      width: 15px;
+      height: 15px;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: var(--light);
+      box-shadow:
+        0 0 0 1px var(--light),
+        0 0 24px rgba(245, 244, 239, .72);
+      opacity: 0;
+      transform: translate(-50%, -50%);
+      will-change: offset-distance, opacity, transform;
+    }
+    .continuum-marker {
+      offset-path: path("M 98 92 C 500 64 700 116 960 92 S 1420 64 1822 92");
+      offset-distance: 0%;
+    }
+    .final-motion {
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .final-marker {
+      offset-path: path("M 124 88 C 520 64 760 112 960 88 S 1420 64 1796 88");
+      offset-distance: 0%;
+    }
+    .research-continuum::before,
+    .final-system::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(245,244,239,.08), transparent 34%),
+        linear-gradient(110deg, transparent 10%, rgba(245,244,239,.035) 48%, transparent 72%);
+      transform: translateX(-18%);
+    }
+    body:not(.motion-off) .continuum-dash,
+    body:not(.motion-off) .final-dash {
+      animation: o19DashFlow .7s linear infinite;
+    }
+    @keyframes o19DashFlow {
+      to { stroke-dashoffset: -26; }
+    }
+    body.motion-off .official-motion,
+    body.motion-off .hero-scan,
+    body.motion-off .hero-depth-glow {
+      display: none !important;
+    }
+    body:not(.motion-off) .continuum-dash,
+    body:not(.motion-off) .final-dash {
+      animation: none;
+    }
+    .research-continuum {
+      transform-origin: center top;
+    }
+
+    /* O23 校准批次 — 只在播放期间出现的关系光层 */
+    .batch-a-motion {
+      position: absolute;
+      z-index: 5;
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity, transform;
+    }
+    .system-sheen,
+    .capability-sheen,
+    .context-sheen {
+      inset: 0;
+      background:
+        linear-gradient(
+          112deg,
+          transparent 34%,
+          rgba(255, 255, 255, .16) 46%,
+          rgba(255, 255, 255, .035) 53%,
+          transparent 64%
+        );
+      mix-blend-mode: screen;
+      transform: translate3d(-44%, 0, 0);
+    }
+    .axis-tracer {
+      left: 114px;
+      right: 114px;
+      top: 455px;
+      z-index: 3;
+      height: 2px;
+      background:
+        linear-gradient(
+          90deg,
+          transparent,
+          rgba(7, 8, 9, .72) 46%,
+          rgba(7, 8, 9, .16) 62%,
+          transparent
+        );
+      transform: translate3d(-30%, 0, 0) scaleX(.22);
+      transform-origin: left center;
+    }
+    body.motion-off .batch-a-motion {
+      display: none !important;
+    }
+
+    /* E2-17 — 结论场继承 O20/O21 的静态与运动职责 */
+    .s17 {
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .s17 .final-title {
+      left: 96px;
+      right: auto;
+      top: 156px;
+      width: 730px;
+      z-index: 4;
+    }
+    .s17 .final-title h2 {
+      max-width: none;
+      font-size: 72px;
+      line-height: 1.15;
+      letter-spacing: -.052em;
+    }
+    .final-evidence {
+      position: absolute;
+      left: 98px;
+      bottom: 112px;
+      z-index: 4;
+      width: 674px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(7, 8, 9, .20);
+      display: grid;
+      grid-template-columns: repeat(3, max-content);
+      column-gap: 38px;
+      row-gap: 18px;
+      color: rgba(7, 8, 9, .56);
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 600;
+    }
+    .final-evidence span:nth-child(6) {
+      color: var(--ink);
+    }
+    .final-conclusion {
+      position: absolute;
+      left: 862px;
+      right: 0;
+      top: 104px;
+      bottom: 0;
+      z-index: 2;
+      overflow: hidden;
+      border-radius: 196px 0 0 0;
+      background: #070809;
+      color: var(--light);
+      box-shadow: -28px 28px 78px rgba(7, 8, 9, .10);
+      transform-origin: right bottom;
+    }
+    .final-conclusion::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(245,244,239,.11), transparent 37%),
+        radial-gradient(circle at 82% 84%, rgba(245,244,239,.045) 0 1px, transparent 1.5px) 0 0 / 24px 24px;
+      -webkit-mask-image: linear-gradient(145deg, #000 0%, rgba(0,0,0,.9) 35%, transparent 86%);
+      mask-image: linear-gradient(145deg, #000 0%, rgba(0,0,0,.9) 35%, transparent 86%);
+      pointer-events: none;
+    }
+    .final-context {
+      position: absolute;
+      left: 102px;
+      right: 106px;
+      top: 174px;
+      z-index: 2;
+      color: rgba(245, 244, 239, .68);
+      font-size: 35px;
+      line-height: 1.55;
+    }
+    .final-divider {
+      position: absolute;
+      left: 102px;
+      right: 106px;
+      top: 430px;
+      z-index: 2;
+      height: 1px;
+      background: rgba(245, 244, 239, .20);
+      transform-origin: left center;
+    }
+    .final-thesis {
+      position: absolute;
+      left: 102px;
+      right: 86px;
+      bottom: 116px;
+      z-index: 2;
+      display: block;
+      color: var(--light);
+      font-size: 58px;
+      line-height: 1.23;
+      letter-spacing: -.035em;
+      font-weight: 600;
+    }
+    .final-thesis span {
+      display: block;
+    }
+    .conclusion-glow {
+      position: absolute;
+      left: -90px;
+      top: -90px;
+      z-index: 1;
+      width: 430px;
+      height: 430px;
+      opacity: 0;
+      border-radius: 50%;
+      background: rgba(245,244,239,.10);
+      filter: blur(72px);
+      pointer-events: none;
+    }
+
+    .nav {
+      position: fixed;
+      right: 22px;
+      bottom: 20px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+    }
+    .nav:hover,
+    .nav:focus-within { opacity: .92; }
+    .nav button {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 50%;
+      background: rgba(0, 0, 0, .62);
+      color: rgba(255, 255, 255, .82);
+      cursor: pointer;
+    }
+    .nav output {
+      min-width: 112px;
+      color: rgba(255, 255, 255, .62);
+      font: 700 12px/1 "Barlow", sans-serif;
+      letter-spacing: .12em;
+      text-align: center;
+    }
+    body:not(.clean) .nav { opacity: .58; }
+    body.clean .nav { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .nav { transition: none; }
+    }
+
+    /* O23 — 舞台背景先承接，正文在旧页退出后再进入 */
+    .slide.stage-arrival > :not(.transition-bed) {
+      opacity: 0 !important;
+    }
+    .context-handoff {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      opacity: 0;
+      pointer-events: none;
+      background: var(--ink);
+      clip-path: inset(410px 0 232px 0);
+      will-change: opacity, clip-path;
+    }
+    .s09 .evidence-deposition {
+      z-index: 4;
+    }
+    body.motion-off .transition-bed {
+      display: none !important;
+    }
+
+    /* O29 — E2-05 至 E2-07 页级事件辅助层 */
+    .batch-b-motion {
+      position: absolute;
+      z-index: 5;
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity, transform;
+    }
+    .action-glow {
+      inset: -12% -8%;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(245,244,239,.18), transparent 18%),
+        linear-gradient(108deg, transparent 38%, rgba(245,244,239,.13) 49%, transparent 60%);
+      filter: blur(12px);
+      mix-blend-mode: screen;
+      transform: translate3d(-48%, 0, 0) skewX(-8deg);
+    }
+    .pipeline-front {
+      left: 76px;
+      top: 81px;
+      z-index: 6;
+      width: 260px;
+      height: 3px;
+      background:
+        linear-gradient(
+          90deg,
+          transparent,
+          rgba(245,244,239,.28) 26%,
+          rgba(245,244,239,.94) 62%,
+          transparent
+        );
+      filter: drop-shadow(0 0 10px rgba(7,8,9,.22));
+      transform: translate3d(-280px, 0, 0);
+    }
+    .executor-orbit {
+      inset: 18px;
+      z-index: 1;
+      border-radius: 50%;
+      background:
+        conic-gradient(
+          from 0deg,
+          transparent 0 55%,
+          rgba(245,244,239,.12) 64%,
+          rgba(245,244,239,.94) 74%,
+          transparent 82% 100%
+        );
+      -webkit-mask: radial-gradient(
+        farthest-side,
+        transparent calc(100% - 3px),
+        #000 calc(100% - 2px)
+      );
+      mask: radial-gradient(
+        farthest-side,
+        transparent calc(100% - 3px),
+        #000 calc(100% - 2px)
+      );
+      filter: drop-shadow(0 0 10px rgba(245,244,239,.30));
+      transform: rotate(-52deg);
+    }
+    .executor-field h3 {
+      position: relative;
+      z-index: 2;
+    }
+    body.motion-off .batch-b-motion {
+      display: none !important;
+    }
+
+    /* O30 — E2-10 至 E2-14 页级事件辅助层 */
+    .batch-c-motion {
+      position: absolute;
+      z-index: 7;
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity, transform;
+    }
+    .permission-front {
+      left: 49%;
+      top: -18%;
+      width: 190px;
+      height: 136%;
+      background:
+        linear-gradient(
+          90deg,
+          transparent,
+          rgba(245,244,239,.20) 42%,
+          rgba(7,8,9,.15) 58%,
+          transparent
+        );
+      filter: blur(8px);
+      transform: translate3d(0, -70%, 0) skewX(9deg);
+      mix-blend-mode: soft-light;
+    }
+    .permission-lock-front {
+      left: 0;
+      top: 0;
+      width: 300px;
+      height: 2px;
+      background:
+        linear-gradient(
+          90deg,
+          transparent,
+          rgba(7,8,9,.82) 52%,
+          transparent
+        );
+      filter: drop-shadow(0 0 8px rgba(7,8,9,.20));
+      transform: translate3d(-320px, 0, 0);
+    }
+    .alpha-breath {
+      right: 26px;
+      top: 92px;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background:
+        radial-gradient(
+          circle,
+          rgba(7,8,9,.055) 0%,
+          rgba(7,8,9,.018) 38%,
+          transparent 70%
+        );
+      filter: blur(18px);
+      transform: scale(.78);
+    }
+    .migration-front {
+      left: 86px;
+      top: 75px;
+      width: 300px;
+      height: 3px;
+      background:
+        linear-gradient(
+          90deg,
+          transparent,
+          rgba(245,244,239,.30) 28%,
+          rgba(245,244,239,.96) 64%,
+          transparent
+        );
+      filter: drop-shadow(0 0 12px rgba(245,244,239,.26));
+      transform: translate3d(-320px, 0, 0);
+    }
+    .difference-pulse {
+      left: 46px;
+      top: 125px;
+      width: 280px;
+      height: 3px;
+      background:
+        linear-gradient(
+          90deg,
+          transparent,
+          rgba(7,8,9,.26) 26%,
+          rgba(7,8,9,.86) 60%,
+          transparent
+        );
+      filter: drop-shadow(0 0 8px rgba(7,8,9,.16));
+      transform: translate3d(-300px, 0, 0);
+    }
+    .compression-beam {
+      left: 760px;
+      width: 420px;
+      height: 2px;
+      background:
+        linear-gradient(
+          90deg,
+          transparent,
+          rgba(7,8,9,.20) 24%,
+          rgba(7,8,9,.88) 68%,
+          transparent
+        );
+      filter: drop-shadow(0 0 8px rgba(7,8,9,.14));
+      transform: translate3d(-110px, 0, 0) scaleX(.42);
+      transform-origin: right center;
+    }
+    .compression-beam-one { top: 109px; }
+    .compression-beam-two { top: 329px; }
+    .range-front {
+      inset: -10%;
+      z-index: 1;
+      border-radius: inherit;
+      background:
+        radial-gradient(
+          circle at 22% 50%,
+          rgba(245,244,239,.18),
+          rgba(245,244,239,.045) 26%,
+          transparent 58%
+        );
+      filter: blur(14px);
+      transform: translate3d(-26%, 0, 0) scale(.92);
+      mix-blend-mode: screen;
+    }
+    body.motion-off .batch-c-motion {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <main class="viewport" aria-label="T022 AI 交易完整 17 页全动效 O30">
+    <div class="deck" id="deck">
+      <section class="slide s01 active" data-page="E2-01" aria-label="E2-01 封面">
+        <img class="hero-image" src="./assets_html_o7/hero-astronaut-wide.webp" alt="" />
+        <img class="hero-depth-source" src="data:image/jpeg;base64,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" alt="" aria-hidden="true" hidden />
+        <canvas class="hero-scan official-motion" width="1920" height="1080" aria-hidden="true"></canvas>
+        <div class="hero-depth-glow official-motion" aria-hidden="true"></div>
+        <img class="brand white" src="./assets_html_o7/pandaai-trading-black.svg" alt="PandaAI Trading" />
+        <div class="page-id light">E2-01</div>
+        <header class="cover-copy">
+          <h1>
+            <span class="cover-kicker">AI 交易进程：</span>
+            <span class="cover-main">
+              <span class="connector">从</span>
+              <span class="level">L0</span>
+              <span class="connector">到</span>
+              <span class="level">L4</span>
+            </span>
+            <span class="thought">的探索与思考</span>
+          </h1>
+        </header>
+        <div class="cover-identity">
+          <span>PandaAI 李不白</span>
+          <i></i>
+          <span>AdventureX Workshop</span>
+        </div>
+      </section>
+
+      <section class="slide s02" data-page="E2-02" aria-label="E2-02 从任务进入交易系统">
+        <img class="brand white" src="./assets_html_o7/pandaai-trading-black.svg" alt="PandaAI Trading" />
+        <div class="page-id light">E2-02</div>
+        <header class="s02-title">
+          <h2 class="main-title">我们在实践里看到，AI 正在从一次任务<br />进入更完整的交易流程</h2>
+        </header>
+        <section class="system-surface" aria-label="持续运行的交易流程">
+          <div class="system-material" aria-hidden="true"></div>
+          <div class="state-front" aria-hidden="true"></div>
+          <div class="system-content">
+            <div class="system-flow">
+              <span class="system-step">数据</span>
+              <span class="system-step">研究</span>
+              <span class="system-step">风控</span>
+              <span class="system-step">执行</span>
+              <span class="system-step">复盘</span>
+              <span class="system-step">下一轮研究</span>
+            </div>
+            <p class="system-conclusion">交易不是一次回答，<br />而是一套持续运行、不断反馈的系统。</p>
+          </div>
+          <span class="return-origin return-end" aria-hidden="true"></span>
+          <span class="return-origin return-research" aria-hidden="true"></span>
+        </section>
+      </section>
+
+      <section class="slide s03" data-page="E2-03" aria-label="E2-03 两个问题">
+        <img class="brand" src="./assets_html_o7/pandaai-trading-black.svg" alt="PandaAI Trading" />
+        <div class="page-id">E2-03</div>
+        <header class="s03-title">
+          <h2 class="main-title">所以今天，我想和大家讨论两个问题</h2>
+        </header>
+        <div class="question-field">
+          <section class="question">
+            <div class="num">01</div>
+            <p>当 AI 进入交易，<br />它在整套系统里<br />究竟走到了哪一步？</p>
+          </section>
+          <section class="question">
+            <div class="num">02</div>
+            <p>当这些能力逐渐普及，<br />未来的超额收益（Alpha）<br />还会来自哪里？</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="slide s04" data-page="E2-04" aria-label="E2-04 L0 到 L4 总览">
+        <img class="brand" src="./assets_html_o7/pandaai-trading-black.svg" alt="PandaAI Trading" />
+        <div class="page-id">E2-04</div>
+        <header class="s04-title">
+          <h2 class="main-title">我们用 L0—L4，整理 AI 在交易系统里的位置变化</h2>
+        </header>
+        <section class="stage-axis" aria-label="L0 到 L4 五个阶段">
+          <span class="axis-tracer batch-a-motion" aria-hidden="true"></span>
+          <div class="stage-grid">
+            <section class="stage">
+              <div class="code">L0</div>
+              <h3>纯人工投研</h3>
+              <p>人完成全部研究与交易</p>
+            </section>
+            <section class="stage">
+              <div class="code">L1</div>
+              <h3>Prompt + LLM</h3>
+              <p>AI 首次参与交易<br />AlphaArena 是这一阶段的标志性事件</p>
+            </section>
+            <section class="stage">
+              <div class="code">L2</div>
+              <h3>复杂投研与交易执行</h3>
+              <p>可 SOP 的流程被 Agent 替代<br />例如 Factor Agent 和因子挖掘 Agent</p>
+            </section>
+            <section class="stage">
+              <div class="code">L3</div>
+              <h3>AI 参与深度思考</h3>
+              <p>多 Agent 共享 Context，在连续研究中协同迭代、自进化，并参与市场博弈</p>
+            </section>
+            <section class="stage">
+              <div class="code">L4</div>
+              <h3>全自主 Agent</h3>
+              <p>Agent 参与资管、投研和交易<br />人只做约束与动态风控</p>
+            </section>
+          </div>
+        </section>
+        <div class="coordinate-strip" aria-label="阶段判断的三个维度">
+          <span>AI 能做什么</span>
+          <span>能进入哪里</span>
+          <span>哪些权责仍由人掌握</span>
+        </div>
+      </section>
+
+      <section class="slide s05" data-page="E2-05" aria-label="E2-05 L0 到 L1">
+        <img class="brand" src="./assets_html_o7/pandaai-trading-black.svg" alt="PandaAI Trading" />
+        <div class="page-id">E2-05</div>
+        <header class="s05-title">
+          <h2 class="main-title">最初的变化很直接：AI 开始参与交易</h2>
+        </header>
+        <div class="action-transfer">
+          <section class="l0-field">
+            <div class="action-code">L0</div>
+            <div class="l0-actions">
+              数据 <span>·</span> 因子 <span>·</span> 回测<br />
+              仓位 <span>·</span> 下单
+            </div>
+            <p>均由人完成</p>
+          </section>
+          <section class="l1-action">
+            <span class="action-glow batch-b-motion" aria-hidden="true"></span>
+            <div class="action-code">L1</div>
+            <div class="action-flow">
+              <p class="human">人的想法</p>
+              <span class="arrow">→</span>
+              <p class="ai">Prompt + LLM<br />把人的想法转化为代码<br />如 Claude Code / Codex</p>
+            </div>
+          </section>
+        </div>
+        <p class="action-boundary">
+          AI 能完成动作，但 <strong>目标、规则和下一步</strong>仍由人给出。
+        </p>
+      </section>
+
+      <section class="slide s06" data-page="E2-06" aria-label="E2-06 任务接成流程">
+        <img class="brand" src="./assets_html_o7/pandaai-trading-black.svg" alt="PandaAI Trading" />
+        <div class="page-id">E2-06</div>
+        <header class="s06-title">
+          <h2 class="main-title">当一次次任务被接成流程，AI 才开始走向 L2</h2>
+        </header>
+        <section class="skill-pipeline" aria-label="可以复用组合调用的交易流程">
+          <span class="pipeline-front batch-b-motion" aria-hidden="true"></span>
+          <div class="pipeline-flow">
+            <span class="pipeline-step">数据处理</span>
+            <span class="pipeline-step">因子挖掘</span>
+            <span class="pipeline-step">建模与回测</span>
+            <span class="pipeline-step">组合优化</span>
+            <span class="pipeline-step">风险控制</span>
+            <span class="pipeline-step">执行</span>
+          </div>
+          <p class="skills-meaning">
+            这些能力被整理成可以<strong>复用、组合和调用</strong>的 Skills。
+          </p>
+        </section>
+        <div class="role-boundary">
+          <p>AI 承担<strong>可以被 SOP 化的工作</strong></p>
+          <p>人掌握<strong>研究目标、交易规则、权限与确认</strong></p>
+        </div>
+      </section>
+
+      <section class="slide s07" data-page="E2-07" aria-label="E2-07 因子挖掘 Agent 的阶段">
+        <img class="brand" src="./assets_html_o7/pandaai-trading-black.svg" alt="PandaAI Trading" />
+        <div class="page-id">E2-07</div>
+        <header class="s07-title">
+          <h2 class="main-title">一个因子挖掘 Agent 已经做了很多工作，<br />为什么我们仍把它放在 L2？</h2>
+        </header>
+        <section class="division-field" aria-label="AI 与人的分工边界">
+          <div class="executor-field">
+            <span class="executor-orbit batch-b-motion" aria-hidden="true"></span>
+            <h3>AI</h3>
+            <p class="executor-loop">
+              生成公式或因子
+              <strong>根据检验结果继续优化</strong>
+            </p>
+          </div>
+          <div class="human-field">
+            <h3>人</h3>
+            <div class="human-tasks">
+              <span>设计检验方式</span>
+              <span>留存实验轨迹</span>
+              <span>决定研究路线是否调整</span>
+            </div>
+            <p class="execution-conclusion">
+              在这类分工里，Agent 替代的仍然主要是<strong>执行力</strong>。
+            </p>
+          </div>
+        </section>
+      </section>
+
+      <section class="slide s08" data-page="E2-08" aria-label="E2-08 连续研究">
+        <img class="brand" src="./assets_html_o7/pandaai-trading-black.svg" alt="PandaAI Trading" />
+        <div class="page-id">E2-08</div>
+        <header class="s08-statement">
+          <h2 class="main-title">到了 L3，AI 开始参与<br />深度思考与市场博弈</h2>
+        </header>
+        <section class="research-continuum" aria-label="共享 Context 与 Memory 的连续研究时间轴">
+          <svg class="continuum-motion official-motion" viewBox="0 0 1920 438" preserveAspectRatio="none" aria-hidden="true">
+            <path class="continuum-trace" pathLength="1" d="M98 92 C500 64 700 116 960 92 S1420 64 1822 92"></path>
+            <path class="continuum-dash" d="M98 92 C500 64 700 116 960 92 S1420 64 1822 92"></path>
+          </svg>
+          <span class="continuum-marker official-motion" aria-hidden="true"></span>
+          <div class="research-cycle">
+            <span class="cycle-agent">数据 Agent</span>
+            <span class="cycle-agent">投研 Agent</span>
+            <span class="cycle-agent">风控 Agent</span>
+            <span class="cycle-agent">执行 Agent</span>
+            <span class="cycle-agent">复盘 Agent</span>
+          </div>
+          <div class="memory-rail">
+            <strong>共享 Context 与 Memory</strong>
+            <span>保留过去的实验、选择和反馈</span>
+            <em>结果进入下一轮研究，<br />形成协同迭代和自进化 ↗</em>
+          </div>
+        </section>
+        <p class="human-boundary">人更多承担 <strong>系统设计、约束制定与最终确权。</strong></p>
+      </section>
+
+      <section class="slide s09" data-page="E2-09" aria-label="E2-09 连续 Context 支撑判断">
+        <img class="brand" src="./assets_html_o7/pandaai-trading-black.svg" alt="PandaAI Trading" />
+        <div class="page-id">E2-09</div>
+        <div class="context-handoff transition-bed" aria-hidden="true"></div>
+        <header class="s09-title">
+          <h2 class="main-title">一张回测，回答不了“这个模型要不要继续运行”</h2>
+        </header>
+        <section class="evidence-deposition" aria-label="判断模型所需的证据沉积为连续 Context">
+          <div class="evidence-streams">
+            <div class="evidence-source">
+              <span class="source-code">01</span>
+              <p>回测结果 <span>｜</span> 策略回撤 <span>｜</span> IC（信息系数）变化</p>
+            </div>
+            <div class="evidence-source">
+              <span class="source-code">02</span>
+              <p>具体资产与市场状态</p>
+            </div>
+            <div class="evidence-source">
+              <span class="source-code">03</span>
+              <p>既有模型与长期经验</p>
+            </div>
+          </div>
+          <div class="context-bank">
+            <h3>连续的<br />Context</h3>
+            <p>AI 要参与这类判断，系统必须保留、调用并更新一段连续的 Context。</p>
+          </div>
+        </section>
+      </section>
+
+      <section class="slide s10" data-page="E2-10" aria-label="E2-10 Agent 权限边界">
+        <img class="brand" src="./assets_html_o7/pandaai-trading-black.svg" alt="PandaAI Trading" />
+        <div class="page-id">E2-10</div>
+        <header class="s10-title">
+          <h2 class="main-title">再往前，决定阶段的将是：哪些权限可以交给 Agent</h2>
+        </header>
+        <section class="permission-stage" aria-label="Agent 与人的权限分工">
+          <span class="permission-front batch-c-motion" aria-hidden="true"></span>
+          <div class="agent-permission">
+            <p class="permission-label">Agent 可能进一步承担</p>
+            <p class="l4-state">全自主 Agent 参与资管、投研和交易。</p>
+            <div class="permission-items">
+              <span>标准化研究</span>
+              <span>资产配置</span>
+              <span>交易执行</span>
+              <span>动态风控</span>
+            </div>
+          </div>
+          <div class="human-permission">
+            <p class="permission-label">人更多保留</p>
+            <h3>顶层投资约束</h3>
+            <h3>独家信息｜独创交易思路</h3>
+            <p class="l4-caution"><strong>L4</strong> 不是今天可以轻易承诺的状态。</p>
+          </div>
+        </section>
+        <div class="permission-gate" aria-label="权限交付的必要条件">
+          <i class="permission-lock-front batch-c-motion" aria-hidden="true"></i>
+          <span>启停</span>
+          <span>控制权</span>
+          <span>Context 隔离</span>
+          <span>过程追溯</span>
+          <span>风控</span>
+          <span>人机确权</span>
+        </div>
+      </section>
+
+      <section class="slide s11" data-page="E2-11" aria-label="E2-11 Alpha 是否存在">
+        <img class="brand" src="./assets_html_o7/pandaai-trading-black.svg" alt="PandaAI Trading" />
+        <div class="page-id">E2-11</div>
+        <header class="s11-question">
+          <h2>如果越来越多的人都能用 AI 写代码、挖因子、跑回测，<br />Alpha 还会存在吗？</h2>
+        </header>
+        <span class="alpha-breath batch-c-motion" aria-hidden="true"></span>
+        <div class="alpha-question-mark" aria-hidden="true">?</div>
+        <div class="alpha-mark" aria-hidden="true">ALPHA</div>
+      </section>
+
+      <section class="slide s12" data-page="E2-12" aria-label="E2-12 Alpha 从因子迁移到系统">
+        <img class="brand" src="./assets_html_o7/pandaai-trading-black.svg" alt="PandaAI Trading" />
+        <div class="page-id">E2-12</div>
+        <header class="s12-title">
+          <h2 class="main-title">我们的判断是：Alpha 不会消失，<br />但会从“一个因子”迁移到“一套系统”</h2>
+        </header>
+        <div class="migration-axis" aria-label="从一个因子迁移到一套系统">
+          <span class="term">一个因子</span>
+          <span class="arrow">→</span>
+          <span class="term">一套系统</span>
+        </div>
+        <section class="research-compression" aria-label="AI 正在压缩研究链路">
+          <span class="migration-front batch-c-motion" aria-hidden="true"></span>
+          <div class="compression-chain">
+            <span class="compression-step">找数据</span>
+            <span class="compression-step">清洗</span>
+            <span class="compression-step">写代码</span>
+            <span class="compression-step">回测</span>
+            <span class="compression-step">部署</span>
+          </div>
+          <div class="compression-consequences">
+            <p>AI 正在<strong>压缩这条研究链路</strong>，也在加快规律被发现、复制和定价的速度。</p>
+            <p>依赖公开信息、单一标的和静态逻辑的<strong>低维 Alpha，会更快进入拥挤</strong>。</p>
+          </div>
+        </section>
+      </section>
+
+      <section class="slide s13" data-page="E2-13" aria-label="E2-13 Alpha 差异来源">
+        <img class="brand" src="./assets_html_o7/pandaai-trading-black.svg" alt="PandaAI Trading" />
+        <div class="page-id">E2-13</div>
+        <header class="s13-title">
+          <h2 class="main-title">当基础能力被拉平，差异可能更多来自三件事</h2>
+        </header>
+        <div class="difference-grid">
+          <span class="difference-pulse batch-c-motion" aria-hidden="true"></span>
+          <section class="difference">
+            <div class="num">01</div>
+            <h3>独家信息</h3>
+            <p>人和真实世界的连接</p>
+            <div class="examples">产业链调研｜线下渠道<br />经营反馈｜独家另类数据</div>
+          </section>
+          <section class="difference">
+            <div class="num">02</div>
+            <h3>Harness</h3>
+            <p>同一套能力，如何<br />组织成不同的系统</p>
+            <div class="examples">能力组合｜约束设置<br />调用顺序｜状态切换</div>
+          </section>
+          <section class="difference">
+            <div class="num">03</div>
+            <h3>跨资产、跨周期系统</h3>
+            <p>从单一信号走向动态组合与风险管理</p>
+            <div class="examples">配置｜轮动｜对冲｜风险控制</div>
+          </section>
+        </div>
+      </section>
+
+      <section class="slide s14" data-page="E2-14" aria-label="E2-14 差异继续被压缩">
+        <img class="brand" src="./assets_html_o7/pandaai-trading-black.svg" alt="PandaAI Trading" />
+        <div class="page-id">E2-14</div>
+        <header class="s14-title">
+          <h2 class="main-title">但跨资产与 Harness，<br />也会继续进入 Agent 的能力范围</h2>
+        </header>
+        <section class="compression-paths" aria-label="两种差异方式继续被压缩">
+          <span class="compression-beam compression-beam-one batch-c-motion" aria-hidden="true"></span>
+          <span class="compression-beam compression-beam-two batch-c-motion" aria-hidden="true"></span>
+          <div class="compression-row">
+            <h3>跨资产组合优化</h3>
+            <p>可能被 A2A 继续压缩</p>
+          </div>
+          <div class="compression-row">
+            <h3>Harness</h3>
+            <p>可能被能够根据实时反馈调整 SOP 的 Agent 逐步替代</p>
+          </div>
+          <div class="agent-range" aria-hidden="true">
+            <span class="range-front batch-c-motion"></span>
+          </div>
+        </section>
+        <p class="compression-outlook">
+          今天形成差异的方式，仍会随着 Agent 的能力<strong>继续变化</strong>。
+        </p>
+      </section>
+
+      <section class="slide s15" data-page="E2-15" aria-label="E2-15 PandaAI 为什么先做 L2">
+        <img class="brand" src="./assets_html_o7/pandaai-trading-black.svg" alt="PandaAI Trading" />
+        <div class="page-id">E2-15</div>
+        <header class="s15-title">
+          <h2 class="main-title">为什么 PandaAI 选择先做 L2？</h2>
+        </header>
+        <div class="l2-intro">
+          <div class="code">L2</div>
+          <p>从一次生成走向一条可运行的投研流程，需要一套可以<strong>调用、组合、约束和追溯</strong>的专业能力。</p>
+        </div>
+        <section class="capability-system" aria-label="PandaAI L2 专业能力体系">
+          <span class="capability-sheen batch-a-motion" aria-hidden="true"></span>
+          <div class="capability-layer">
+            <h3>数据处理</h3>
+            <p>行情｜财报｜新闻｜研报｜K 线｜订单流</p>
+          </div>
+          <div class="capability-layer">
+            <h3>业务逻辑</h3>
+            <p>因子｜组合｜建模｜回测｜风控</p>
+          </div>
+          <div class="capability-layer">
+            <h3>执行边界</h3>
+            <p>交易规则｜流动性｜风控约束</p>
+          </div>
+        </section>
+      </section>
+
+      <section class="slide s16" data-page="E2-16" aria-label="E2-16 L2 为 L3 准备">
+        <img class="brand" src="./assets_html_o7/pandaai-trading-black.svg" alt="PandaAI Trading" />
+        <div class="page-id">E2-16</div>
+        <header class="s16-title">
+          <h2 class="main-title">当这些能力在同一个 Context 中协同，<br />L3 才开始成为可能</h2>
+        </header>
+        <div class="context-evolution">
+          <div class="evolution-levels">
+            <section class="evolution-level" aria-label="L2">
+              <div class="level-code">L2</div>
+              <h3>Skills 与 Agent 编排</h3>
+            </section>
+            <div class="level-bridge" aria-hidden="true">→</div>
+            <section class="evolution-level" aria-label="L3">
+              <div class="level-code">L3</div>
+              <h3>A2A 多 Agent 协同，参与深度思考</h3>
+            </section>
+          </div>
+          <section class="context-platform" aria-label="L2 与 L3 共用的 Context 系统层">
+            <span class="context-sheen batch-a-motion" aria-hidden="true"></span>
+            <div class="platform-heading">
+              <strong>同一个 Context</strong>
+              <span>协同</span>
+            </div>
+            <div class="platform-relations">
+              <p>能力可以调用｜流程可以约束｜结果可以追溯</p>
+              <p>共享 Context｜协同迭代｜反馈进入下一轮｜自进化</p>
+            </div>
+            <p class="context-position">
+              PandaAI 当前先把 <strong>L2 做扎实</strong>，再继续为 <strong>L3 的协同能力</strong>做准备。
+            </p>
+          </section>
+        </div>
+      </section>
+
+      <section class="slide s17" data-page="E2-17" aria-label="E2-17 演讲结束">
+        <img class="brand" src="./assets_html_o7/pandaai-trading-black.svg" alt="PandaAI Trading" />
+        <div class="page-id">E2-17</div>
+        <header class="final-title">
+          <h2>对交易来说，<br />AI 的下一步<br />不会只是一段<br />更好的代码</h2>
+        </header>
+        <div class="final-evidence" aria-label="持续运行的交易系统环节">
+          <span>数据</span>
+          <span>研究</span>
+          <span>风控</span>
+          <span>执行</span>
+          <span>复盘</span>
+          <span>下一轮研究</span>
+        </div>
+        <section class="final-conclusion" aria-label="PandaAI 对 AI 交易进程的收束判断">
+          <span class="conclusion-glow official-motion" aria-hidden="true"></span>
+          <p class="final-context">当这套系统开始运行，研究如何发生、<br />Alpha 从哪里产生差异，也会随之变化。</p>
+          <span class="final-divider" aria-hidden="true"></span>
+          <strong class="final-thesis">
+            <span>这就是 PandaAI</span>
+            <span>正在探索的</span>
+            <span>AI 交易进程。</span>
+          </strong>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <nav class="nav" aria-label="完整 17 页动效语法校准控制">
+    <button type="button" id="prev" aria-label="上一页">←</button>
+    <output id="count">E2-01 · AUTO</output>
+    <button type="button" id="next" aria-label="下一页">→</button>
+  </nav>
+
+  <script type="text/plain" id="o18-controller-disabled">
+    (() => {
+      "use strict";
+
+      const stage = document.getElementById("deck");
+      const allSlides = [...document.querySelectorAll(".slide")];
+      const count = document.getElementById("count");
+      const prev = document.getElementById("prev");
+      const next = document.getElementById("next");
+      const params = new URLSearchParams(location.search);
+      const pages = [
+        { element: document.querySelector(".s01"), page: "E2-01", beats: 3 },
+        { element: document.querySelector(".s08"), page: "E2-08", beats: 4 },
+        { element: document.querySelector(".s17"), page: "E2-17", beats: 4 },
+      ];
+      const staticMode =
+        params.get("static") === "1" ||
+        params.get("motion") === "off" ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const cleanMode = params.get("clean") === "1";
+      let pageIndex = Math.min(
+        pages.length - 1,
+        Math.max(0, Number(params.get("page") || 1) - 1),
+      );
+      let requestedBeat = Math.max(0, Number(params.get("step") || 0));
+      let beat = 0;
+      let groups = [];
+      let ambientAnimation = null;
+
+      const easeGlide = "cubic-bezier(.22, 1, .36, 1)";
+      const easeExpo = "cubic-bezier(.16, 1, .3, 1)";
+
+      if (cleanMode) document.body.classList.add("clean");
+
+      function fit() {
+        const scale = Math.min(innerWidth / 1920, innerHeight / 1080);
+        stage.style.transform = `scale(${scale})`;
+        stage.style.left = `${(innerWidth - 1920 * scale) / 2}px`;
+        stage.style.top = `${(innerHeight - 1080 * scale) / 2}px`;
+      }
+
+      function item(element, options = {}) {
+        return element
+          ? {
+              element,
+              from: options.from || {
+                opacity: 0,
+                transform: "translate3d(0, 24px, 0)",
+              },
+              duration: options.duration || 760,
+              delay: options.delay || 0,
+              easing: options.easing || easeGlide,
+            }
+          : null;
+      }
+
+      function one(root, selector, options = {}) {
+        return item(root.querySelector(selector), options);
+      }
+
+      function all(root, selector, options = {}) {
+        return [...root.querySelectorAll(selector)].map((element, index) =>
+          item(element, {
+            ...options,
+            delay: (options.delay || 0) + index * (options.stagger || 0),
+          }),
+        );
+      }
+
+      function compact(entries) {
+        return entries.flat(Infinity).filter(Boolean);
+      }
+
+      function buildGroups(page) {
+        const root = page.element;
+        if (page.page === "E2-01") {
+          return [
+            compact([
+              one(root, ".brand", {
+                from: { opacity: 0, transform: "translate3d(0, -10px, 0)" },
+                duration: 520,
+              }),
+              one(root, ".page-id", {
+                from: { opacity: 0, transform: "translate3d(0, -10px, 0)" },
+                duration: 520,
+                delay: 70,
+              }),
+              one(root, ".cover-kicker", {
+                from: { opacity: 0, transform: "translate3d(0, 28px, 0)" },
+                duration: 820,
+                delay: 110,
+                easing: easeExpo,
+              }),
+            ]),
+            compact([
+              one(root, ".cover-main", {
+                from: {
+                  opacity: 0,
+                  transform: "translate3d(0, 34px, 0)",
+                  clipPath: "inset(0 100% 0 0)",
+                },
+                duration: 980,
+                easing: easeExpo,
+              }),
+            ]),
+            compact([
+              one(root, ".thought", {
+                from: { opacity: 0, transform: "translate3d(0, 24px, 0)" },
+                duration: 780,
+                easing: easeExpo,
+              }),
+              one(root, ".cover-identity", {
+                from: { opacity: 0, transform: "translate3d(-18px, 0, 0)" },
+                duration: 680,
+                delay: 170,
+              }),
+            ]),
+          ];
+        }
+
+        if (page.page === "E2-08") {
+          return [
+            compact([
+              one(root, ".brand", {
+                from: { opacity: 0, transform: "translate3d(0, -8px, 0)" },
+                duration: 480,
+              }),
+              one(root, ".page-id", {
+                from: { opacity: 0, transform: "translate3d(0, -8px, 0)" },
+                duration: 480,
+                delay: 60,
+              }),
+              one(root, ".s08-statement", {
+                from: { opacity: 0, transform: "translate3d(0, 28px, 0)" },
+                duration: 860,
+                delay: 90,
+                easing: easeExpo,
+              }),
+            ]),
+            compact([
+              one(root, ".research-continuum", {
+                from: {
+                  opacity: 1,
+                  transform: "translate3d(0, 22px, 0) scale(.985)",
+                  clipPath: "inset(100% 0 0 0)",
+                },
+                duration: 980,
+                easing: easeExpo,
+              }),
+            ]),
+            compact([
+              all(root, ".research-cycle .cycle-agent", {
+                from: { opacity: 0, transform: "translate3d(-18px, 0, 0)" },
+                duration: 620,
+                stagger: 95,
+                easing: easeGlide,
+              }),
+            ]),
+            compact([
+              one(root, ".memory-rail", {
+                from: {
+                  opacity: 0,
+                  transform: "translate3d(0, 20px, 0)",
+                  clipPath: "inset(0 100% 0 0)",
+                },
+                duration: 900,
+                easing: easeExpo,
+              }),
+              one(root, ".human-boundary", {
+                from: { opacity: 0, transform: "translate3d(-20px, 0, 0)" },
+                duration: 720,
+                delay: 190,
+                easing: easeGlide,
+              }),
+            ]),
+          ];
+        }
+
+        return [
+          compact([
+            one(root, ".brand", {
+              from: { opacity: 0, transform: "translate3d(0, -8px, 0)" },
+              duration: 480,
+            }),
+            one(root, ".page-id", {
+              from: { opacity: 0, transform: "translate3d(0, -8px, 0)" },
+              duration: 480,
+              delay: 60,
+            }),
+            one(root, ".final-title", {
+              from: { opacity: 0, transform: "translate3d(0, 28px, 0)" },
+              duration: 880,
+              delay: 90,
+              easing: easeExpo,
+            }),
+          ]),
+          compact([
+            one(root, ".final-system", {
+              from: {
+                opacity: 1,
+                transform: "translate3d(0, 28px, 0) scale(.99)",
+                clipPath: "inset(100% 0 0 0)",
+              },
+              duration: 1040,
+              easing: easeExpo,
+            }),
+          ]),
+          compact([
+            all(root, ".final-flow .final-step", {
+              from: { opacity: 0, transform: "translate3d(-18px, 0, 0)" },
+              duration: 620,
+              stagger: 90,
+              easing: easeGlide,
+            }),
+          ]),
+          compact([
+            one(root, ".final-statement p", {
+              from: { opacity: 0, transform: "translate3d(0, 20px, 0)" },
+              duration: 780,
+              easing: easeExpo,
+            }),
+            one(root, ".final-statement strong", {
+              from: { opacity: 0, transform: "translate3d(0, 24px, 0)" },
+              duration: 820,
+              delay: 170,
+              easing: easeExpo,
+            }),
+          ]),
+        ];
+      }
+
+      function clearMotionStyles(element) {
+        ["opacity", "visibility", "transform", "clipPath", "willChange"].forEach(
+          (property) => {
+            element.style[property] = "";
+          },
+        );
+      }
+
+      function resetCurrentPage() {
+        if (ambientAnimation) {
+          ambientAnimation.cancel();
+          ambientAnimation = null;
+        }
+        groups.flat().forEach(({ element }) => {
+          element.getAnimations().forEach((animation) => animation.cancel());
+          clearMotionStyles(element);
+        });
+        const hero = document.querySelector(".s01 .hero-image");
+        if (hero) hero.style.transform = "";
+      }
+
+      function prepareEntry(entry) {
+        const { element, from } = entry;
+        element.getAnimations().forEach((animation) => animation.cancel());
+        Object.assign(element.style, from, {
+          visibility: "hidden",
+          willChange: "opacity, transform, clip-path",
+        });
+      }
+
+      function revealEntry(entry, instant = false) {
+        const { element, from, duration, delay, easing } = entry;
+        element.getAnimations().forEach((animation) => animation.cancel());
+        element.style.visibility = "visible";
+        if (instant) {
+          clearMotionStyles(element);
+          return;
+        }
+
+        const animation = element.animate(
+          [
+            from,
+            {
+              opacity: 1,
+              transform: "none",
+              clipPath: "inset(0 0 0 0)",
+            },
+          ],
+          { duration, delay, easing, fill: "both" },
+        );
+        animation.addEventListener(
+          "finish",
+          () => clearMotionStyles(element),
+          { once: true },
+        );
+      }
+
+      function revealThrough(targetBeat, instant = true) {
+        const capped = Math.min(groups.length, Math.max(0, targetBeat));
+        for (let groupIndex = 0; groupIndex < capped; groupIndex += 1) {
+          groups[groupIndex].forEach((entry) => revealEntry(entry, instant));
+        }
+        beat = capped;
+      }
+
+      function playAmbient(page) {
+        if (staticMode || page.page !== "E2-01") return;
+        const image = page.element.querySelector(".hero-image");
+        const animation = image.animate(
+          [
+            { transform: "scale(1.50) translate3d(14px, 0, 0)" },
+            { transform: "scale(1.46) translate3d(0, 0, 0)" },
+          ],
+          { duration: 1700, easing: easeExpo, fill: "both" },
+        );
+        ambientAnimation = animation;
+        animation.addEventListener(
+          "finish",
+          () => {
+            animation.cancel();
+            image.style.transform = "";
+            if (ambientAnimation === animation) ambientAnimation = null;
+          },
+          { once: true },
+        );
+      }
+
+      function updateStatus() {
+        const page = pages[pageIndex];
+        count.value = staticMode
+          ? `${page.page} · STATIC`
+          : `${page.page} · ${beat}/${page.beats}`;
+        document.title = `T022 · O18 · ${page.page} · ${beat}/${page.beats}`;
+        const url = new URL(location.href);
+        url.searchParams.set("page", String(pageIndex + 1));
+        url.searchParams.set("step", String(beat));
+        history.replaceState(null, "", url);
+      }
+
+      function loadPage(nextIndex, targetBeat = 0) {
+        resetCurrentPage();
+        pageIndex = Math.min(pages.length - 1, Math.max(0, nextIndex));
+        requestedBeat = targetBeat;
+        beat = 0;
+        allSlides.forEach((slide) => slide.classList.remove("active"));
+
+        const page = pages[pageIndex];
+        page.element.classList.add("active");
+        groups = buildGroups(page);
+        groups.flat().forEach(prepareEntry);
+
+        const autoStart = !staticMode && requestedBeat === 0;
+        if (staticMode) {
+          revealThrough(groups.length, true);
+        } else if (!autoStart) {
+          revealThrough(Math.min(requestedBeat, groups.length), true);
+        }
+        requestedBeat = 0;
+        if (autoStart && groups.length) {
+          groups[0].forEach((entry) => revealEntry(entry, false));
+          beat = 1;
+        }
+        playAmbient(page);
+        updateStatus();
+      }
+
+      function advance() {
+        if (staticMode) {
+          if (pageIndex < pages.length - 1) {
+            loadPage(pageIndex + 1, pages[pageIndex + 1].beats);
+          }
+          return;
+        }
+        if (beat < groups.length) {
+          groups[beat].forEach((entry) => revealEntry(entry, false));
+          beat += 1;
+          updateStatus();
+          return;
+        }
+        if (pageIndex < pages.length - 1) loadPage(pageIndex + 1, 0);
+      }
+
+      function retreat() {
+        if (!staticMode && beat > 1) {
+          loadPage(pageIndex, beat - 1);
+          return;
+        }
+        if (pageIndex > 0) {
+          loadPage(pageIndex - 1, pages[pageIndex - 1].beats);
+        }
+      }
+
+      function replay() {
+        loadPage(pageIndex, 0);
+      }
+
+      prev.addEventListener("click", retreat);
+      next.addEventListener("click", advance);
+      document.addEventListener("keydown", (event) => {
+        if (["ArrowRight", "ArrowDown", "PageDown", " "].includes(event.key)) {
+          event.preventDefault();
+          advance();
+        } else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(event.key)) {
+          event.preventDefault();
+          retreat();
+        } else if (event.key.toLowerCase() === "r") {
+          event.preventDefault();
+          replay();
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          loadPage(0, 0);
+        } else if (event.key === "End") {
+          event.preventDefault();
+          loadPage(pages.length - 1, pages[pages.length - 1].beats);
+        }
+      });
+      document.addEventListener("click", (event) => {
+        if (event.target.closest(".nav")) return;
+        if (event.clientX >= innerWidth / 2) advance();
+        else retreat();
+      });
+      addEventListener("resize", fit);
+      fit();
+      loadPage(pageIndex, requestedBeat);
+    })();
+  </script>
+  <script src="./assets_html_o30/o30-hero-textures.js"></script>
+  <script src="./assets_html_o30/o30-auto.js"></script>
+</body>
+</html>
